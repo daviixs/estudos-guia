@@ -1,0 +1,435 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		2FAF1EA73FA44C548D288326 /* MonthGoalView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB13A5344E773C9950C8D0E5 /* MonthGoalView.swift */; };
+		438CF6F2AB8914413BF952FD /* MonthCalendarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0EB99D25F0F496768D0B676E /* MonthCalendarView.swift */; };
+		4C063F32070E88DBEC931331 /* DigitsBackground.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE8A0F9071EE1288EF9E5938 /* DigitsBackground.swift */; };
+		527D39BA690C9923F1DFD503 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82C8D9BC69991C42A689A160 /* HomeView.swift */; };
+		5B38B23FDCC69BF7AFC75258 /* StudyKanbanView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9841879F3E97AABCCC24951 /* StudyKanbanView.swift */; };
+		617DC1597AF24A67051F9EF8 /* HomeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B244BDFCD8009E33FCF6427 /* HomeViewModel.swift */; };
+		6772FA4CEB9582718877135C /* DotMatrixText.swift in Sources */ = {isa = PBXBuildFile; fileRef = 308361B6B14E8887E57410B7 /* DotMatrixText.swift */; };
+		68124E704DAA25AB3B2DA959 /* StreakView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36B528D619ED936CDFBAD15E /* StreakView.swift */; };
+		73422255F6CD567B5B132CE5 /* TodayPlanView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 811F65C4F5EE58B28E6594A3 /* TodayPlanView.swift */; };
+		835DAF78F72E2F1D3CB49BDB /* StreakViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E296CADCF0790FA71331834 /* StreakViewModel.swift */; };
+		869DBE015EBDCD2937FCA0D3 /* PomodoroViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8637C443E83D575874C1F76F /* PomodoroViewModel.swift */; };
+		8CF08DFCB8675F7565041B04 /* PomodoroView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4AC2543F5C4E4245995A6B03 /* PomodoroView.swift */; };
+		937C2042E22947CAE906CC8A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 18D1F3B4F70F31EFC2071CC2 /* Assets.xcassets */; };
+		995D10CA559293EAB774B8CE /* HomeModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1F77CCFF52450D4A3D4427F /* HomeModels.swift */; };
+		A4926CB497CDFCACF310BA66 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88C73FF8FDC2285E56A6CC7F /* Theme.swift */; };
+		BAFD9326EA0B9030B7270A5E /* EstudosGuiaApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBEAACD541A90085EE8D2959 /* EstudosGuiaApp.swift */; };
+		D5760DBA414E42E90B4A30BC /* TaskSidebar.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB30DA415528C9321A6A1DE6 /* TaskSidebar.swift */; };
+		FF6F40650C2BE46D2570239A /* StreakModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2BA21AD8626B04EC1DBD6D2 /* StreakModels.swift */; };
+		FFA60E93F1AAC52875971EB6 /* FlipDiskMatrix.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDBB6BAA96EEAD8DDF9CE6E4 /* FlipDiskMatrix.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0EB99D25F0F496768D0B676E /* MonthCalendarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonthCalendarView.swift; sourceTree = "<group>"; };
+		18D1F3B4F70F31EFC2071CC2 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		308361B6B14E8887E57410B7 /* DotMatrixText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DotMatrixText.swift; sourceTree = "<group>"; };
+		36B528D619ED936CDFBAD15E /* StreakView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreakView.swift; sourceTree = "<group>"; };
+		4AC2543F5C4E4245995A6B03 /* PomodoroView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PomodoroView.swift; sourceTree = "<group>"; };
+		5E296CADCF0790FA71331834 /* StreakViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreakViewModel.swift; sourceTree = "<group>"; };
+		811F65C4F5EE58B28E6594A3 /* TodayPlanView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayPlanView.swift; sourceTree = "<group>"; };
+		82C8D9BC69991C42A689A160 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		8637C443E83D575874C1F76F /* PomodoroViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PomodoroViewModel.swift; sourceTree = "<group>"; };
+		88C73FF8FDC2285E56A6CC7F /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		8ABB67A77B0AF8412CE19FE1 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		8B244BDFCD8009E33FCF6427 /* HomeViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeViewModel.swift; sourceTree = "<group>"; };
+		B14EB80C87143F23E7ACE908 /* EstudosGuia.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = EstudosGuia.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		C1F77CCFF52450D4A3D4427F /* HomeModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeModels.swift; sourceTree = "<group>"; };
+		D2BA21AD8626B04EC1DBD6D2 /* StreakModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreakModels.swift; sourceTree = "<group>"; };
+		DDBB6BAA96EEAD8DDF9CE6E4 /* FlipDiskMatrix.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlipDiskMatrix.swift; sourceTree = "<group>"; };
+		EB30DA415528C9321A6A1DE6 /* TaskSidebar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskSidebar.swift; sourceTree = "<group>"; };
+		F9841879F3E97AABCCC24951 /* StudyKanbanView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudyKanbanView.swift; sourceTree = "<group>"; };
+		FB13A5344E773C9950C8D0E5 /* MonthGoalView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonthGoalView.swift; sourceTree = "<group>"; };
+		FBEAACD541A90085EE8D2959 /* EstudosGuiaApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EstudosGuiaApp.swift; sourceTree = "<group>"; };
+		FE8A0F9071EE1288EF9E5938 /* DigitsBackground.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DigitsBackground.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		000C7B53091CF440E1875C1A /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				18D1F3B4F70F31EFC2071CC2 /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		0383247AC81805FDBBF19671 /* Pomodoro */ = {
+			isa = PBXGroup;
+			children = (
+				4AC2543F5C4E4245995A6B03 /* PomodoroView.swift */,
+				8637C443E83D575874C1F76F /* PomodoroViewModel.swift */,
+			);
+			path = Pomodoro;
+			sourceTree = "<group>";
+		};
+		048ACFA250A9638645E3E03F /* Home */ = {
+			isa = PBXGroup;
+			children = (
+				82C8D9BC69991C42A689A160 /* HomeView.swift */,
+				8B244BDFCD8009E33FCF6427 /* HomeViewModel.swift */,
+				0EB99D25F0F496768D0B676E /* MonthCalendarView.swift */,
+				FB13A5344E773C9950C8D0E5 /* MonthGoalView.swift */,
+				F9841879F3E97AABCCC24951 /* StudyKanbanView.swift */,
+				EB30DA415528C9321A6A1DE6 /* TaskSidebar.swift */,
+				811F65C4F5EE58B28E6594A3 /* TodayPlanView.swift */,
+			);
+			path = Home;
+			sourceTree = "<group>";
+		};
+		0E0E8BFFA09E7E61C15DD0A2 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				C1F77CCFF52450D4A3D4427F /* HomeModels.swift */,
+				D2BA21AD8626B04EC1DBD6D2 /* StreakModels.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		946D2D50A1B951E0395AB15B /* EstudosGuia */ = {
+			isa = PBXGroup;
+			children = (
+				FBEAACD541A90085EE8D2959 /* EstudosGuiaApp.swift */,
+				8ABB67A77B0AF8412CE19FE1 /* Info.plist */,
+				D0DFA0F588584E087519F718 /* Design */,
+				AEC648631F9A314826B56C02 /* Features */,
+				0E0E8BFFA09E7E61C15DD0A2 /* Models */,
+				000C7B53091CF440E1875C1A /* Resources */,
+			);
+			path = EstudosGuia;
+			sourceTree = "<group>";
+		};
+		A82E3667BE1128C5E3230703 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				B14EB80C87143F23E7ACE908 /* EstudosGuia.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		AEC648631F9A314826B56C02 /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				048ACFA250A9638645E3E03F /* Home */,
+				0383247AC81805FDBBF19671 /* Pomodoro */,
+				B34EFC2A991C82135EB7E6C5 /* Streak */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		B34EFC2A991C82135EB7E6C5 /* Streak */ = {
+			isa = PBXGroup;
+			children = (
+				36B528D619ED936CDFBAD15E /* StreakView.swift */,
+				5E296CADCF0790FA71331834 /* StreakViewModel.swift */,
+			);
+			path = Streak;
+			sourceTree = "<group>";
+		};
+		D0DFA0F588584E087519F718 /* Design */ = {
+			isa = PBXGroup;
+			children = (
+				FE8A0F9071EE1288EF9E5938 /* DigitsBackground.swift */,
+				308361B6B14E8887E57410B7 /* DotMatrixText.swift */,
+				DDBB6BAA96EEAD8DDF9CE6E4 /* FlipDiskMatrix.swift */,
+				88C73FF8FDC2285E56A6CC7F /* Theme.swift */,
+			);
+			path = Design;
+			sourceTree = "<group>";
+		};
+		F4733D2A3B67A5C17FE44CC2 = {
+			isa = PBXGroup;
+			children = (
+				946D2D50A1B951E0395AB15B /* EstudosGuia */,
+				A82E3667BE1128C5E3230703 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		7BB7D0AB2EE52DCE4EFE1DD7 /* EstudosGuia */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 38F2C0A3E203939E568CCD42 /* Build configuration list for PBXNativeTarget "EstudosGuia" */;
+			buildPhases = (
+				58C093EC5C4AA5AF343C1F36 /* Sources */,
+				4BE9310B014811ED95B6A4BE /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = EstudosGuia;
+			packageProductDependencies = (
+			);
+			productName = EstudosGuia;
+			productReference = B14EB80C87143F23E7ACE908 /* EstudosGuia.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		AAA00E4533F7CD4CD08B72A3 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = 1B0F70D0A9AA88F93CBDD429 /* Build configuration list for PBXProject "EstudosGuia" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = F4733D2A3B67A5C17FE44CC2;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = A82E3667BE1128C5E3230703 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				7BB7D0AB2EE52DCE4EFE1DD7 /* EstudosGuia */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		4BE9310B014811ED95B6A4BE /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				937C2042E22947CAE906CC8A /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		58C093EC5C4AA5AF343C1F36 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4C063F32070E88DBEC931331 /* DigitsBackground.swift in Sources */,
+				6772FA4CEB9582718877135C /* DotMatrixText.swift in Sources */,
+				BAFD9326EA0B9030B7270A5E /* EstudosGuiaApp.swift in Sources */,
+				FFA60E93F1AAC52875971EB6 /* FlipDiskMatrix.swift in Sources */,
+				995D10CA559293EAB774B8CE /* HomeModels.swift in Sources */,
+				527D39BA690C9923F1DFD503 /* HomeView.swift in Sources */,
+				617DC1597AF24A67051F9EF8 /* HomeViewModel.swift in Sources */,
+				438CF6F2AB8914413BF952FD /* MonthCalendarView.swift in Sources */,
+				2FAF1EA73FA44C548D288326 /* MonthGoalView.swift in Sources */,
+				8CF08DFCB8675F7565041B04 /* PomodoroView.swift in Sources */,
+				869DBE015EBDCD2937FCA0D3 /* PomodoroViewModel.swift in Sources */,
+				FF6F40650C2BE46D2570239A /* StreakModels.swift in Sources */,
+				68124E704DAA25AB3B2DA959 /* StreakView.swift in Sources */,
+				835DAF78F72E2F1D3CB49BDB /* StreakViewModel.swift in Sources */,
+				5B38B23FDCC69BF7AFC75258 /* StudyKanbanView.swift in Sources */,
+				D5760DBA414E42E90B4A30BC /* TaskSidebar.swift in Sources */,
+				A4926CB497CDFCACF310BA66 /* Theme.swift in Sources */,
+				73422255F6CD567B5B132CE5 /* TodayPlanView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		95414DE869BA4BE184765096 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		CE767DA5A418A95B1E961CAD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = EstudosGuia/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = EstudosGuia;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.estudosguia.app;
+				PRODUCT_NAME = EstudosGuia;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		D89C9C6BDF2B808645D8CB8F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = EstudosGuia/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = EstudosGuia;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.estudosguia.app;
+				PRODUCT_NAME = EstudosGuia;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		EACDE61EAF00B9EC6C677FED /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		1B0F70D0A9AA88F93CBDD429 /* Build configuration list for PBXProject "EstudosGuia" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EACDE61EAF00B9EC6C677FED /* Debug */,
+				95414DE869BA4BE184765096 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		38F2C0A3E203939E568CCD42 /* Build configuration list for PBXNativeTarget "EstudosGuia" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CE767DA5A418A95B1E961CAD /* Debug */,
+				D89C9C6BDF2B808645D8CB8F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = AAA00E4533F7CD4CD08B72A3 /* Project object */;
+}
