@@ -66,7 +66,7 @@ Base: `http://127.0.0.1:8787` — ver [`apps/api/README.md`](../../apps/api/READ
 - `GET /api/cards/session/queue` — fila 3+2
 - `POST /api/cards/packs` — gera pacote (`dayFolder` lê os `.md` do vault)
 - `POST /api/cards/:id/answer` — responde + grade + SRS  
-Persistência: SQLite em `apps/api/data/estudos-guia.sqlite`.
+Persistência: SQLite em `apps/api/data/recall.sqlite`.
 
 ## Ainda aberto
 

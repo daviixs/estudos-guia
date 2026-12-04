@@ -20,7 +20,7 @@ app.use(
   }),
 );
 
-app.get("/health", (c) => c.json({ ok: true, service: "estudos-guia-api" }));
+app.get("/health", (c) => c.json({ ok: true, service: "recall-api" }));
 
 app.route("/api/home", homeRoutes);
 app.route("/api/cards", cardsRoutes);

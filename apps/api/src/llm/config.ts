@@ -70,7 +70,7 @@ export function loadLlmConfig(): LlmRuntimeConfig {
     apiKeys,
     openRouterReferer: process.env.OPENROUTER_HTTP_REFERER?.trim() || undefined,
     openRouterTitle:
-      process.env.OPENROUTER_APP_TITLE?.trim() || "estudos-guia",
+      process.env.OPENROUTER_APP_TITLE?.trim() || "ReCall",
   };
 }
 

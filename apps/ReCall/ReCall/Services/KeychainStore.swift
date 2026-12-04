@@ -18,7 +18,7 @@ enum KeychainStoreError: LocalizedError {
 /// Persistência segura de API keys LLM (macOS Keychain).
 enum KeychainStore {
     private static func service(for provider: String) -> String {
-        "com.estudosguia.llm.\(provider)"
+        "com.recall.llm.\(provider)"
     }
 
     private static let account = "api-key"

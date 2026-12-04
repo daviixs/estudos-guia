@@ -4,7 +4,7 @@ import UniformTypeIdentifiers
 
 private enum StudyTaskDrag {
     /// UTI dedicado — plainText no macOS compete com seleção de texto e falha no drop.
-    static let utType = UTType(exportedAs: "app.estudosguia.study-item-id")
+    static let utType = UTType(exportedAs: "app.recall.study-item-id")
 
     static func provider(for id: UUID) -> NSItemProvider {
         let provider = NSItemProvider()

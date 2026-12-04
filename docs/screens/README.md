@@ -1,4 +1,4 @@
-# Telas — EstudosGuia
+# Telas — ReCall
 
 Um documento por destino da sidebar. Descrevem o que cada tela **faz** no produto (visão acordada), não o estado de implementação.
 

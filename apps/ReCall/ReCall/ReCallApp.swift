@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct EstudosGuiaApp: App {
+struct ReCallApp: App {
     init() {
         AppFonts.registerIfNeeded()
     }

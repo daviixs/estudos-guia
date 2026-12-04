@@ -1,4 +1,4 @@
-# Design — EstudosGuia
+# Design — ReCall
 
 Referências:
 
@@ -27,7 +27,7 @@ Espaçamento ~16 pt. Cantos dos cards ~28 pt.
 
 ## Navegação
 
-- Esquerda: marca (mark gradiente cat-1→cat-3 + “EstudosGuia”)
+- Esquerda: marca (logo BrandLogo + “ReCall”)
 - Direita: tabs em pílula glass com pill deslizante
 - Sem sidebar vertical
 

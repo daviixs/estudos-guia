@@ -1,11 +1,11 @@
-# AGENTS.md — estudos-guia
+# AGENTS.md — ReCall
 
 Instruções para agentes de IA que trabalhem neste repositório.
 Responda sempre em português, a menos que o usuário peça outro idioma.
 
 ## O que é este projeto
 
-**estudos-guia** é um app **macOS (SwiftUI)** que lê anotações Markdown do dia (estilo Obsidian), usa uma **LLM** para gerar perguntas, deixa o usuário **escrever a resposta**, a LLM **avalia se está correta**, e agenda o cartão com **repetição espaçada** (fluxo estilo Anki).
+**ReCall** (repo `recall`) é um app **macOS (SwiftUI)** que lê anotações Markdown do dia (estilo Obsidian), usa uma **LLM** para gerar perguntas, deixa o usuário **escrever a resposta**, a LLM **avalia se está correta**, e agenda o cartão com **repetição espaçada** (fluxo estilo Anki).
 
 Fluxo desejado (visão de produto):
 
@@ -28,7 +28,7 @@ Já existe:
 
 - Estrutura de pastas do projeto
 - Este `AGENTS.md` com a visão
-- App SwiftUI macOS em `apps/EstudosGuia`
+- App SwiftUI macOS em `apps/ReCall`
 - Spec/plano da Home em `docs/superpowers/`
 - Cards: modelo, SRS lite, lista, sessão com resposta digitada + feedback mock
 
@@ -41,7 +41,7 @@ Já existe:
 - **Resposta:** o usuário **escreve**; a LLM **avalia** correção (não é autoavaliação clássica do Anki puro).
 - **Fonte de conteúdo:** caminho **fixo** configurado no app; raiz do tipo `ESTUDOS/`, com **uma pasta por dia**.
 - **Convenção de pastas do dia:** `DD-MM-YY` ou `DD-MM-YYYY` (ex.: `20-10-26/`, `10-11-2026/`), com os `.md` dentro. Raiz do vault é **configurável** por usuário (nunca hardcodar path pessoal).
-- Código do app vive em `apps/EstudosGuia`.
+- Código do app vive em `apps/ReCall`.
 - **Home:** top nav + progresso + calendário + plano/revisões + kanban.
 - **Estudar:** aba na top nav para criar/editar itens que alimentam o kanban (e o Pomodoro).
 - **Tema visual:** Liquid Glass Insights (`docs/design/design.md`) — top nav, cards `glassEffect`, fundo fotográfico, Manrope, acentos azuis (`#338CED`).
@@ -82,12 +82,12 @@ Não comece a implementar código de produto sem alinhamento explícito do usuá
 ## Estrutura do repositório
 
 ```
-estudos-guia/
+recall/
   AGENTS.md          # Visão + regras para agentes (este arquivo)
   README.md          # Visão humana curta do projeto
   docs/              # Specs, designs e notas de produto
   apps/
-    EstudosGuia/     # App SwiftUI macOS
+    ReCall/     # App SwiftUI macOS
     api/             # Backend Hono (TypeScript) — Home e próximos recursos
   vault-samples/     # Exemplos de notas .md por dia (sem dados pessoais)
 ```

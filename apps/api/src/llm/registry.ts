@@ -69,7 +69,7 @@ export function resolveLlmProvider(
             : {}),
           ...(config.openRouterTitle
             ? { "X-Title": config.openRouterTitle }
-            : { "X-Title": "estudos-guia" }),
+            : { "X-Title": "ReCall" }),
         }
       : undefined;
 

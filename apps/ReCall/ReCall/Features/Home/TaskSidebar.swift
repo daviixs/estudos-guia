@@ -95,23 +95,20 @@ struct TopNavBar: View {
 
     private var brand: some View {
         HStack(spacing: 10) {
-            ZStack {
-                RoundedRectangle(cornerRadius: 10, style: .continuous)
-                    .fill(Theme.brandMark)
-                Image(systemName: "square.stack.3d.up.fill")
-                    .font(.system(size: 12, weight: .bold))
-                    .foregroundStyle(.white)
-            }
-            .frame(width: 30, height: 30)
-            .shadow(color: Theme.cat1.opacity(0.45), radius: 10, y: 4)
+            Image("BrandLogo")
+                .resizable()
+                .scaledToFill()
+                .frame(width: 30, height: 30)
+                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                .shadow(color: Theme.cat1.opacity(0.45), radius: 10, y: 4)
 
-            Text("EstudosGuia")
+            Text("ReCall")
                 .font(Theme.brandFont)
                 .foregroundStyle(Theme.text)
                 .tracking(-0.2)
         }
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("EstudosGuia")
+        .accessibilityLabel("ReCall")
     }
 
     private func tabButton(_ item: SidebarItem) -> some View {

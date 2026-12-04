@@ -12,7 +12,10 @@ export function dataDir(): string {
 }
 
 export function dbPath(): string {
-  return path.join(dataDir(), "estudos-guia.sqlite");
+  const preferred = path.join(dataDir(), "recall.sqlite");
+  const legacy = path.join(dataDir(), "estudos-guia.sqlite");
+  if (!fs.existsSync(preferred) && fs.existsSync(legacy)) return legacy;
+  return preferred;
 }
 
 export function getDb(): DatabaseSync {

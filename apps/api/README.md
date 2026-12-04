@@ -1,4 +1,4 @@
-# estudos-guia API (Hono)
+# ReCall API (Hono)
 
 Backend TypeScript: **Home** + **Cards** + **adapters LLM**.
 
@@ -96,7 +96,7 @@ Ao terminar o foco, move a tarefa do kanban para `done`.
 
 ## Persistência (SQLite)
 
-Arquivo: `apps/api/data/estudos-guia.sqlite` (gitignored). Via `node:sqlite`.
+Arquivo: `apps/api/data/recall.sqlite` (gitignored; fallback legado `estudos-guia.sqlite`). Via `node:sqlite`.
 
 Grava: settings (vault root), kanban, notes/cards + SRS, pomodoro.
 
