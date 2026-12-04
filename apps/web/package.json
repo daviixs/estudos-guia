@@ -4,6 +4,9 @@
   "private": true,
   "type": "module",
   "description": "Landing page do ReCall (home).",
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "scripts": {
     "dev": "vite",
     "build": "tsc -p tsconfig.json --noEmit && vite build",
