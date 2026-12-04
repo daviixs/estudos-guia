@@ -13,6 +13,19 @@ targets:
     platform: macOS
     sources:
       - path: EstudosGuia
+        excludes:
+          - "Resources/HalftoneBackground.html"
+          - "Resources/ReferenceBackground.jpg"
+          - "Resources/Fonts"
+      - path: EstudosGuia/Resources/HalftoneBackground.html
+        buildPhase: resources
+        type: file
+      - path: EstudosGuia/Resources/ReferenceBackground.jpg
+        buildPhase: resources
+        type: file
+      - path: EstudosGuia/Resources/Fonts
+        buildPhase: resources
+        type: folder
     settings:
       PRODUCT_BUNDLE_IDENTIFIER: com.estudosguia.app
       PRODUCT_NAME: EstudosGuia
@@ -29,3 +42,7 @@ targets:
       properties:
         LSMinimumSystemVersion: "14.0"
         NSPrincipalClass: NSApplication
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+        ATSApplicationFontsPath: Fonts
+
