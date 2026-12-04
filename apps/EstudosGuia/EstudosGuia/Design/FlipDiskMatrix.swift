@@ -1,11 +1,11 @@
 import SwiftUI
 
-/// Flip-disk matrix clock with Kyoto dusk peach/ember digits.
+/// Flip-disk matrix clock (acento azul do tema).
 struct FlipDiskMatrix: View {
     let text: String
     var diskSize: CGFloat = 10
     var gap: CGFloat = 2.2
-    var onColor: Color = Theme.peach
+    var onColor: Color = Theme.accent
     var offColor: Color = Color.white.opacity(0.10)
 
     private let rows = 7
@@ -92,7 +92,7 @@ private struct FlipDisk: View {
                     Circle()
                         .stroke(Color.white.opacity(isOn ? 0.35 : 0.08), lineWidth: 0.6)
                 )
-                .shadow(color: isOn ? Theme.ember.opacity(0.40) : .clear, radius: isOn ? 4 : 0)
+                .shadow(color: isOn ? Theme.accent.opacity(0.40) : .clear, radius: isOn ? 4 : 0)
                 .rotation3DEffect(
                     .degrees(isOn ? 0 : 180),
                     axis: (x: 1, y: 0, z: 0),
@@ -100,5 +100,56 @@ private struct FlipDisk: View {
                 )
         }
         .animation(.spring(response: 0.38, dampingFraction: 0.72), value: isOn)
+    }
+}
+
+enum DotMatrixFont {
+    /// 5×7 bit patterns (MSB = left column) — usado pelo Flip Disk.
+    static func pattern(for character: Character) -> [UInt8] {
+        switch character {
+        case "0": return [0b01110, 0b10001, 0b10011, 0b10101, 0b11001, 0b10001, 0b01110]
+        case "1": return [0b00100, 0b01100, 0b00100, 0b00100, 0b00100, 0b00100, 0b01110]
+        case "2": return [0b01110, 0b10001, 0b00001, 0b00010, 0b00100, 0b01000, 0b11111]
+        case "3": return [0b01110, 0b10001, 0b00001, 0b00110, 0b00001, 0b10001, 0b01110]
+        case "4": return [0b00010, 0b00110, 0b01010, 0b10010, 0b11111, 0b00010, 0b00010]
+        case "5": return [0b11111, 0b10000, 0b11110, 0b00001, 0b00001, 0b10001, 0b01110]
+        case "6": return [0b00110, 0b01000, 0b10000, 0b11110, 0b10001, 0b10001, 0b01110]
+        case "7": return [0b11111, 0b00001, 0b00010, 0b00100, 0b01000, 0b01000, 0b01000]
+        case "8": return [0b01110, 0b10001, 0b10001, 0b01110, 0b10001, 0b10001, 0b01110]
+        case "9": return [0b01110, 0b10001, 0b10001, 0b01111, 0b00001, 0b00010, 0b01100]
+        case "A": return [0b01110, 0b10001, 0b10001, 0b11111, 0b10001, 0b10001, 0b10001]
+        case "B": return [0b11110, 0b10001, 0b10001, 0b11110, 0b10001, 0b10001, 0b11110]
+        case "C": return [0b01110, 0b10001, 0b10000, 0b10000, 0b10000, 0b10001, 0b01110]
+        case "D": return [0b11110, 0b10001, 0b10001, 0b10001, 0b10001, 0b10001, 0b11110]
+        case "E": return [0b11111, 0b10000, 0b10000, 0b11110, 0b10000, 0b10000, 0b11111]
+        case "F": return [0b11111, 0b10000, 0b10000, 0b11110, 0b10000, 0b10000, 0b10000]
+        case "G": return [0b01110, 0b10001, 0b10000, 0b10111, 0b10001, 0b10001, 0b01110]
+        case "H": return [0b10001, 0b10001, 0b10001, 0b11111, 0b10001, 0b10001, 0b10001]
+        case "I": return [0b01110, 0b00100, 0b00100, 0b00100, 0b00100, 0b00100, 0b01110]
+        case "J": return [0b00111, 0b00010, 0b00010, 0b00010, 0b00010, 0b10010, 0b01100]
+        case "K": return [0b10001, 0b10010, 0b10100, 0b11000, 0b10100, 0b10010, 0b10001]
+        case "L": return [0b10000, 0b10000, 0b10000, 0b10000, 0b10000, 0b10000, 0b11111]
+        case "M": return [0b10001, 0b11011, 0b10101, 0b10001, 0b10001, 0b10001, 0b10001]
+        case "N": return [0b10001, 0b11001, 0b10101, 0b10011, 0b10001, 0b10001, 0b10001]
+        case "O": return [0b01110, 0b10001, 0b10001, 0b10001, 0b10001, 0b10001, 0b01110]
+        case "P": return [0b11110, 0b10001, 0b10001, 0b11110, 0b10000, 0b10000, 0b10000]
+        case "Q": return [0b01110, 0b10001, 0b10001, 0b10001, 0b10101, 0b10010, 0b01101]
+        case "R": return [0b11110, 0b10001, 0b10001, 0b11110, 0b10100, 0b10010, 0b10001]
+        case "S": return [0b01111, 0b10000, 0b10000, 0b01110, 0b00001, 0b00001, 0b11110]
+        case "T": return [0b11111, 0b00100, 0b00100, 0b00100, 0b00100, 0b00100, 0b00100]
+        case "U": return [0b10001, 0b10001, 0b10001, 0b10001, 0b10001, 0b10001, 0b01110]
+        case "V": return [0b10001, 0b10001, 0b10001, 0b10001, 0b10001, 0b01010, 0b00100]
+        case "W": return [0b10001, 0b10001, 0b10001, 0b10101, 0b10101, 0b10101, 0b01010]
+        case "X": return [0b10001, 0b10001, 0b01010, 0b00100, 0b01010, 0b10001, 0b10001]
+        case "Y": return [0b10001, 0b10001, 0b01010, 0b00100, 0b00100, 0b00100, 0b00100]
+        case "Z": return [0b11111, 0b00001, 0b00010, 0b00100, 0b01000, 0b10000, 0b11111]
+        case "%": return [0b11001, 0b11010, 0b00010, 0b00100, 0b01000, 0b01011, 0b10011]
+        case "-": return [0b00000, 0b00000, 0b00000, 0b01110, 0b00000, 0b00000, 0b00000]
+        case ".": return [0b00000, 0b00000, 0b00000, 0b00000, 0b00000, 0b00110, 0b00110]
+        case ":": return [0b00000, 0b00110, 0b00110, 0b00000, 0b00110, 0b00110, 0b00000]
+        case "/": return [0b00001, 0b00010, 0b00010, 0b00100, 0b01000, 0b01000, 0b10000]
+        case " ": return [0b00000, 0b00000, 0b00000, 0b00000, 0b00000, 0b00000, 0b00000]
+        default: return [0b01110, 0b10001, 0b00010, 0b00100, 0b00100, 0b00000, 0b00100]
+        }
     }
 }
