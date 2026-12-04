@@ -1,135 +1,92 @@
-# Design — EstudosGuia (Home)
+# Design — EstudosGuia
 
 Referências:
 
-- Wireframe: [assets/wireframe-home.png](assets/wireframe-home.png)
-- Tema: [assets/kyoto-dusk.png](assets/kyoto-dusk.png) — **Kyoto dusk**
-- Tipografia principal (LED / dot-matrix): [assets/font-led-sample.png](assets/font-led-sample.png)
+- Shell / glass / fundo / tipografia: **Liquid Glass Insights** (21st.dev) — top nav, cards de vidro, foto de fundo, Manrope
+- Acento do produto: **azul** (`#338CED`), sem coral/laranja
+- Material dos cards: **Liquid Glass nativo da Apple** (`glassEffect`) no macOS 26+
+- Wireframe legado (estrutura de conteúdo): [assets/wireframe-home.png](assets/wireframe-home.png)
 
 ## Intent
 
-Dashboard macOS de estudo: sidebar de navegação + bento com progresso do mês, calendário, plano/revisões do dia (CTA de sessão) e kanban. Visual escuro com gradiente **Kyoto dusk**, textura de fundo `digits`, e títulos/métricas principais em **fonte LED (dot-matrix)**.
+Dashboard macOS de estudo no visual da referência Liquid Glass: navegação no **topo**, **cards de vidro**, **fundo fotográfico** escurecido, tipografia **Manrope**, acentos **azuis**. Conteúdo do produto permanece; Kyoto dusk / LED / coral foram substituídos.
 
-## Layout (estrutura fixa)
+## Layout
 
 ```
-┌──────┬────────────────────────────┬──────────────┐
-│      │ Progresso no mês           │ Calendário   │
-│Barra │  (métricas: 0h · — · 0%)   │              │
-│de    ├────────────────────────────┼──────────────┤
-│Tare- │ Plano de hoje / Revisões   │ Kanban       │
-│fas   │  …timeline…                │ A estudar /  │
-│      │  [Iniciar sessão]          │ Estudando /  │
-│      │                            │ Feito        │
-└──────┴────────────────────────────┴──────────────┘
+┌──────────────────────────────────────────────────────────┐
+│ brand          [ home · metas · vault · … · cards ]      │  ← top nav
+├──────────────────────────────────────────────────────────┤
+│  Progresso                     │  Calendário             │
+├────────────────────────────────┼─────────────────────────┤
+│  Plano de hoje / Revisões      │  Kanban                 │
+└────────────────────────────────┴─────────────────────────┘
 ```
 
-Proporções alvo (janela ~1120×860):
+Espaçamento ~16 pt. Cantos dos cards ~28 pt.
 
-| Região | Largura / peso |
-|---|---|
-| Barra de tarefas | ~64–72 pt, altura total |
-| Progresso no mês | ~1.6 fr da área principal (topo) |
-| Calendário | ~1 fr, compacto (topo) |
-| Plano de hoje | ~1.7 fr (baixo), painel dominante |
-| Kanban | ~1 fr (baixo), coluna vertical |
+## Navegação
 
-Espaçamento entre painéis: 12–16 pt. Cantos arredondados ~18–22 pt.
+- Esquerda: marca (mark gradiente cat-1→cat-3 + “EstudosGuia”)
+- Direita: tabs em pílula glass com pill deslizante
+- Sem sidebar vertical
 
-## Tema: Kyoto dusk
+## Tema (tokens da referência)
 
-### Gradiente de fundo (`--gradient-kyoto-dusk`)
-
-| Stop | Hex | Uso |
+| Token | Hex / valor | Uso |
 |---|---|---|
-| 0% | `#0A1633` | topo / fundo profundo |
-| 25% | `#1E3D6E` | azul real |
-| 50% | `#8294A8` | ardósia / texto secundário |
-| 75% | `#EBAE7E` | pêssego / destaque suave |
-| 100% | `#E66C27` | laranja / CTA |
+| bg | `#0B1622` | base / fallback |
+| text | `#F1F5F3` | texto principal |
+| muted | text @ 66% | labels secundários |
+| accent | `#338CED` | acento / CTA / títulos / OK |
+| accentDeep | `#1B6FD4` | ênfase secundária |
+| accentSoft | `#6AAEF5` | highlights |
+| mint | `#6FE3C6` | positivo pontual |
 
-Direção: **vertical** (topo → base).
+### Fundo
 
-### Efeito de fundo `digits`
+- Asset `ReferenceBackground.jpg` (foto da demo 21st.dev)
+- `saturation(0.8)` + brightness reduzido + scrim vertical escuro (como `.ixd-bg`)
+- Halftone Kyoto dusk **não** é mais o fundo padrão
 
-- Grade de dígitos `0–9` em células de **16 px**
-- Monoespaçado, opacidade baixa; mais visível na metade inferior
-- Atrás dos painéis
+### Cards
 
-### Superfície dos painéis
+- macOS 26+: `glassEffect`
+- Anterior: ultraThinMaterial + rim highlight
+- Home usa `GlassEffectContainer` quando disponível
 
-- Painéis opacos em navy `#0A1633` com alpha ~0.62
-- Borda clara suave (~14% branco)
-- CTA principal em peach `#EBAE7E` / ember `#E66C27`
+### Tipografia
 
-## Tipografia
+- Família **Manrope** (bundled em `Resources/Fonts`)
+- Títulos e métricas: SemiBold/Bold (API `DotMatrixText` agora renderiza Manrope, sem LED)
+- Corpo: Regular 13
 
-### Principal — LED / Dot-matrix (obrigatória nas partes principais)
+## Conteúdo
 
-Estilo da referência: caracteres formados por **pontos circulares brancos acesos** sobre grade de pontos apagados (efeito display LED), com leve bloom.
+Home (progresso / calendário / plano / kanban), **Estudar** (criar/editar itens do kanban), Streak, Vault, Ajustes, Pomodoro, Cards/Sessão.
 
-Usar em:
+### Aba Estudar
 
-- Títulos dos painéis (`PROGRESSO NO MES`, `CALENDARIO`, `PLANO DE HOJE`, `KANBAN`)
-- Métricas grandes (%, horas, contagens do progresso)
-- Label do CTA quando for destaque (`INICIAR SESSAO`)
+- Formulário: título, detalhe, coluna inicial (default **A estudar**)
+- Lista com editar / apagar
+- Mesma fonte de dados do kanban (`HomeViewModel.studyItems`) — Pomodoro lê daqui
 
-Regras:
+### Calendário → detalhe do dia
 
-- Texto em **MAIÚSCULAS** sem acento na renderização LED (`SESSAO`, `MES`, `REVISOES`)
-- Cor dos pontos acesos: branco / pêssego `#EBAE7E` para ênfase
-- Pontos apagados: branco ~8–12% opacidade
-- Implementação no app: `DotMatrixText` (bitmap 5×7), não depende de arquivo `.ttf` externo no MVP
+- Clique num dia → painel glass ao lado com feito / revisões / metas / foco
+- Spec: `docs/superpowers/specs/2026-12-04-calendar-day-detail-design.md`
 
-### Secundária — System
+### SRS + Plano de hoje
 
-- Corpo da timeline, detalhes do kanban, tooltips: SF Pro
-- Dados auxiliares miúdos: SF Mono
+- SRS online só na API (SM-2 lite); Swift só no offline
+- Plano = cards devidos + kanban ativo (`buildTodayPlan`)
+- Spec: `docs/superpowers/specs/2026-12-04-srs-and-today-plan-design.md`
 
-## Conteúdo por painel
-
-### Barra de tarefas
-
-Ícones: Home, Sessão, Vault/`ESTUDOS`, Ajustes.
-
-### Progresso no mês
-
-Título LED + anel/barra de meta + faixa `0 H` · `—` · `0%`.
-
-### Calendário
-
-Grade do mês; concluído = pêssego, falho = ember, hoje = anel peach.
-
-### Plano de hoje / Revisões
-
-Timeline + botão **Iniciar sessão** no canto inferior esquerdo.
-
-### Kanban
-
-Colunas empilhadas: A estudar → Estudando → Feito.
-
-## Streak / Metas
-
-Na sidebar (**tarefas** → ícone flame):
-
-- Resumo: maior streak atual + metas cumpridas hoje
-- Lista de metas ativas (streak, meta semanal, melhor marca)
-- **Nova meta** / editar: título, detalhe, dias por semana (1–7)
-- **Marcar hoje** alterna conclusão do dia e recalcula streak
-- Arquivar meta (some da lista ativa)
-- Cards Kyoto dusk + números LED
-
-## Pomodoro (segunda parte da barra)
-
-Na sidebar, seção **foco** → ícone timer abre a tela Pomodoro.
-
-- Lista tarefas do kanban (`A estudar` + `Estudando`)
-- Usuário escolhe uma tarefa e inicia o ciclo (25 min foco / 5 min pausa)
-- Relógio: **Flip Disk Matrix**; discos acesos em **peach/ember** do Kyoto dusk
-- Ao terminar o foco, a tarefa vai para **Feito**
+Pacote LLM: **3 abertas + 2 fechadas**.
 
 ## Não-objetivos
 
-- Tema neon roxo/ciano genérico (fora do Kyoto dusk)
-- Wireframe azul sketch como skin final
+- Manter Kyoto dusk / tipografia LED como skin padrão
+- Portar charts GSAP da referência React
+- Sidebar vertical
 - iOS / web neste momento
