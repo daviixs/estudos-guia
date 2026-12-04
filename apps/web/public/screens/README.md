@@ -1,18 +1,14 @@
-# Prints do app (placeholders)
+# Prints do app
 
-Coloque aqui os prints reais do ReCall (macOS) e aponte-os em
-`src/config/screens.ts` (campo `image`). Enquanto `image` for `null`,
-a landing desenha uma prévia em HTML/CSS marcada como "prévia".
+Prints reais do ReCall (macOS), apontados em `src/config/screens.ts`
+(campo `image`). Formato WebP, janela inteira (~1246×830).
 
-Sugestão: WebP, ~1600 px de largura, janela inteira com cantos arredondados,
-sem dados pessoais.
-
-| id | arquivo sugerido | status |
+| id | arquivo | status |
 |---|---|---|
-| home | home.webp | ✅ (print do README) |
-| cards | cards.webp | placeholder |
-| foco | foco.webp | placeholder |
-| vault | vault.webp | placeholder |
-| metas | metas.webp | placeholder |
-| estudar | estudar.webp | placeholder |
-| ajustes | ajustes.webp | placeholder |
+| home | home.webp | ✅ (mantido) |
+| cards | cards.webp | ✅ REA |
+| foco | foco.webp | ✅ REA |
+| vault | vault.webp | ✅ REA |
+| metas | metas.webp | ✅ REA |
+| estudar | estudar.webp | ✅ REA |
+| ajustes | ajustes.webp | ✅ REA |

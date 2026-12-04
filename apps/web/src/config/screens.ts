@@ -18,12 +18,12 @@ export interface ScreenConfig {
 
 export const SCREENS: ScreenConfig[] = [
   { id: "home", title: "Home", meta: "Progresso · calendário · plano de hoje", image: "/screens/home.webp" },
-  { id: "cards", title: "Cards e sessão", meta: "Resposta escrita · correção por IA", image: null },
-  { id: "foco", title: "Foco", meta: "Pomodoro · timer Flip Disk", image: null },
-  { id: "vault", title: "Vault", meta: "ESTUDOS/DD-MM-YY · .md do dia", image: null },
-  { id: "metas", title: "Metas", meta: "Streaks · meta semanal", image: null },
-  { id: "estudar", title: "Estudar", meta: "Itens do kanban", image: null },
-  { id: "ajustes", title: "Ajustes", meta: "Provider de IA · Keychain", image: null },
+  { id: "cards", title: "Cards e sessão", meta: "Resposta escrita · correção por IA", image: "/screens/cards.webp" },
+  { id: "foco", title: "Foco", meta: "Pomodoro · timer Flip Disk", image: "/screens/foco.webp" },
+  { id: "vault", title: "Vault", meta: "ESTUDOS/DD-MM-YY · .md do dia", image: "/screens/vault.webp" },
+  { id: "metas", title: "Metas", meta: "Streaks · meta semanal", image: "/screens/metas.webp" },
+  { id: "estudar", title: "Estudar", meta: "Itens do kanban", image: "/screens/estudar.webp" },
+  { id: "ajustes", title: "Ajustes", meta: "Provider de IA · Keychain", image: "/screens/ajustes.webp" },
 ];
 
 export const screenById = (id: ScreenId) => SCREENS.find((s) => s.id === id)!;
