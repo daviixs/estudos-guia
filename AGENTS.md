@@ -22,14 +22,15 @@ Anotações do dia capturam conhecimento, mas não forçam recall ativo. Este ap
 
 ## Escopo atual (fase 0)
 
-Neste momento o repositório está em **definição de produto**, não em implementação.
+Já existe implementação inicial do app e da **biblioteca/sessão de cards** (correção mock até a LLM).
 
 Já existe:
 
 - Estrutura de pastas do projeto
 - Este `AGENTS.md` com a visão
-- App SwiftUI macOS em `apps/EstudosGuia` (Home com mock)
+- App SwiftUI macOS em `apps/EstudosGuia`
 - Spec/plano da Home em `docs/superpowers/`
+- Cards: modelo, SRS lite, lista, sessão com resposta digitada + feedback mock
 
 ### Decisões fechadas
 
@@ -39,21 +40,42 @@ Já existe:
 - **Geração de perguntas:** LLM.
 - **Resposta:** o usuário **escreve**; a LLM **avalia** correção (não é autoavaliação clássica do Anki puro).
 - **Fonte de conteúdo:** caminho **fixo** configurado no app; raiz do tipo `ESTUDOS/`, com **uma pasta por dia**.
-- **Convenção de pastas do dia:** `DD-MM-YY` (ex.: `ESTUDOS/20-10-26/`), com os `.md` dentro.
+- **Convenção de pastas do dia:** `DD-MM-YY` ou `DD-MM-YYYY` (ex.: `20-10-26/`, `10-11-2026/`), com os `.md` dentro. Raiz do vault é **configurável** por usuário (nunca hardcodar path pessoal).
 - Código do app vive em `apps/EstudosGuia`.
-- **Home:** layout wireframe (sidebar + progresso + calendário + plano/revisões + kanban).
-- **Tema visual:** Kyoto dusk (`docs/design/design.md`) — gradiente, painéis glass, fundo `digits`, tipografia LED nas partes principais.
-- **Pomodoro:** segunda seção da sidebar (`foco`); tarefas vêm do kanban; timer Flip Disk Matrix (ref. 21st.dev).
-- **Streak / Metas:** aba na sidebar para criar, editar, marcar o dia e acompanhar streaks.
+- **Home:** top nav + progresso + calendário + plano/revisões + kanban.
+- **Estudar:** aba na top nav para criar/editar itens que alimentam o kanban (e o Pomodoro).
+- **Tema visual:** Liquid Glass Insights (`docs/design/design.md`) — top nav, cards `glassEffect`, fundo fotográfico, Manrope, acentos azuis (`#338CED`).
+- **Pomodoro:** aba na top nav (`foco`); tarefas vêm do kanban; timer Flip Disk Matrix (ref. 21st.dev).
+- **Streak / Metas:** aba na top nav para criar, editar, marcar o dia e acompanhar streaks.
+- **Cards / Sessão:** aba `session` com biblioteca + revisão.
+- **Pacote LLM:** sempre **3 perguntas abertas** + **2 fechadas** (múltipla escolha).
+- **Contexto do dia para a LLM:** **todos** os `.md` da pasta do dia são concatenados (separador `---` + título por ficheiro) num único contexto; gera **um** pacote 3+2. Não há ficheiro “principal” no MVP.
+- **Dificuldade na geração:** sobe ao longo do tempo (níveis 1–5) por pasta do dia / origem — recall → porquê → mecanismos → comparar/aplicar → síntese. Sempre ancorada nas notas; sem inventar fora do vault.
+- **Correção → SRS:** a LLM grade sozinha (`again/hard/good/easy`) e o app aplica no SRS **sem override manual** no MVP.
+- **SRS:** Anki SM-2 clássico (learning `1m/10m`, review, lapse → relearning `10m`). Resposta continua escrita.
 - iOS fora do MVP.
 
 ### Ainda aberto
 
 - Caminho absoluto completo da raiz `ESTUDOS/` na máquina do usuário (ex.: `~/Documents/ESTUDOS` — configurável, não hardcodar path pessoal no repo).
-- Qual provedor/modelo de LLM e onde fica a API key.
-- Critérios exatos da correção (binário certo/errado vs parcial + feedback).
-- Detalhes do algoritmo SRS (SM-2 simples vs outro).
-- Se a pasta do dia tem vários `.md` ou um principal.
+- Afinar critérios de correção no prompt (já há again/hard/good/easy; pode endurecer o tom depois).
+- Nice-to-have SRS: UI “próximo em 10 min”, leech, FSRS, steps configuráveis.
+
+### SRS + Plano (fechado)
+
+- **SRS online:** só a API agenda (`scheduleAnkiSm2` via `scheduleCard`); o Mac aplica o card devolvido.
+- **SRS offline:** mesmo Anki SM-2 no `SRSScheduler` (fallback).
+- Spec/plano: `docs/superpowers/specs/2026-12-04-anki-srs-design.md`, `docs/superpowers/plans/2026-12-04-anki-srs.md`.
+- **Plano de hoje:** API monta com cards devidos + kanban `todo`/`doing`; Home refresca ao abrir a aba.
+
+### LLM (fechado o suficiente para o adapter)
+
+- Backend: `apps/api` com padrão **adapter** (`LlmProvider`: `generatePack` + `gradeAnswer`).
+- **Default de produto:** OpenRouter (`LLM_PROVIDER=openrouter`).
+- Usuário pode trocar provider via env / `POST /api/llm/provider`: OpenAI, Anthropic, Google Gemini, Groq, DeepSeek, Mistral, Mock.
+- API keys: **Keychain no Mac** (produto) → `POST /api/llm/keys` (RAM). `.env` = fallback de dev. Nunca no git. Sem key → mock.
+- Spec/plano Keychain: `docs/superpowers/specs/2026-12-04-llm-keychain-design.md`, `docs/superpowers/plans/2026-12-04-llm-keychain.md`.
+- Docs: `docs/llm-providers.md`.
 
 Não comece a implementar código de produto sem alinhamento explícito do usuário sobre as decisões ainda abertas.
 
@@ -64,7 +86,9 @@ estudos-guia/
   AGENTS.md          # Visão + regras para agentes (este arquivo)
   README.md          # Visão humana curta do projeto
   docs/              # Specs, designs e notas de produto
-  apps/              # App SwiftUI macOS
+  apps/
+    EstudosGuia/     # App SwiftUI macOS
+    api/             # Backend Hono (TypeScript) — Home e próximos recursos
   vault-samples/     # Exemplos de notas .md por dia (sem dados pessoais)
 ```
 
@@ -150,10 +174,8 @@ Usamos o Anki como **inspiração de SRS e sessão**, não como clone 1:1:
 
 ### Hipóteses abertas (precisam do usuário)
 
-1. Provedor LLM (OpenAI, Anthropic, local, etc.).
-2. SRS: simples no MVP vs SM-2.
-3. Se a LLM deve também gravar um gabarito na criação do cartão.
-4. Vários `.md` por dia vs um arquivo principal.
+1. Modelo default específico no OpenRouter (hoje `openai/gpt-4o-mini`).
+2. Se a LLM deve também gravar um gabarito na criação do cartão (já grava `referenceAnswer` no card).
 
 ## Regras para agentes
 
