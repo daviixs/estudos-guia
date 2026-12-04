@@ -19,3 +19,6 @@ apps/api/data/
 !default.mode2v3
 *.perspectivev3
 !default.perspectivev3
+
+# landing (apps/web)
+apps/web/dist/

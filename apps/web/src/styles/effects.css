@@ -1,0 +1,54 @@
+/* ---------------- Loader (revelação radial, porta do ld-*) -------- */
+@property --ld-r { syntax: "<percentage>"; inherits: true; initial-value: 0%; }
+.ld { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: #0b1622; animation: ld-clear 10ms 1.9s forwards, ld-gone 10ms 3.2s forwards; pointer-events: none; }
+.ld-glow { position: absolute; left: 50%; bottom: 0; width: 60vmax; height: 60vmax; border-radius: 50%;
+  background: radial-gradient(closest-side, #7fd3ff, #338ced 45%, transparent 70%); translate: -50% 50%;
+  animation: ld-rise 1.4s cubic-bezier(.5,0,.2,1) both, ld-hide 10ms 1.8s forwards; }
+.ld-fill { position: absolute; inset: 0;
+  background: radial-gradient(ellipse calc(var(--ld-r) * 1.3) var(--ld-r) at 50% 120%, transparent 0%, transparent 52%, #bfe3f7f2 64%, #6aaef5 78%, #338ced 94%);
+  animation: ld-fill .4s 1.2s both, ld-open 1.3s cubic-bezier(.5,0,.2,1) 1.85s forwards; }
+.ld-word { position: relative; color: #f1f5f3; font-size: clamp(2.5rem, 8vw, 6rem); letter-spacing: -0.05em; overflow: hidden;
+  mask-image: radial-gradient(ellipse calc(var(--ld-r) * 1.3) var(--ld-r) at 50% 120%, transparent 0%, transparent 58%, black 72%);
+  animation: ld-word .7s cubic-bezier(.22,1,.36,1) .45s both, ld-open 1.3s cubic-bezier(.5,0,.2,1) 1.85s forwards; }
+@keyframes ld-rise { 0% { transform: scale(.1); } to { transform: scale(2.6); } }
+@keyframes ld-fill { 0% { opacity: 0; } }
+@keyframes ld-open { to { --ld-r: 260%; } }
+@keyframes ld-clear { to { background-color: transparent; } }
+@keyframes ld-hide { to { opacity: 0; } }
+@keyframes ld-word { 0% { transform: translateY(.4em); opacity: 0; } }
+@keyframes ld-gone { to { visibility: hidden; } }
+
+/* ---------------- Glow que segue o mouse ([data-glow]) ------------ */
+[data-glow] { --glow: 51 140 237; position: relative; }
+[data-glow]::before, [data-glow]::after { content: ""; position: absolute; inset: 0; z-index: 20; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .5s; }
+[data-glow]::after { background: radial-gradient(26rem circle at var(--glow-x, 50%) var(--glow-y, 50%), rgb(var(--glow) / .12), transparent 60%); }
+[data-glow]::before {
+  background: radial-gradient(18rem circle at var(--glow-x, 50%) var(--glow-y, 50%), rgb(var(--glow) / .8), transparent 70%);
+  padding: 1px;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+@media (hover: hover) { [data-glow]:hover::before, [data-glow]:hover::after { opacity: 1; } }
+
+/* ---------------- FAQ (<details> animado) ------------------------- */
+.faq { interpolate-size: allow-keywords; }
+.faq::details-content { block-size: 0; overflow: hidden; transition: block-size .5s cubic-bezier(.22,1,.36,1), content-visibility .5s allow-discrete; }
+.faq[open]::details-content { block-size: auto; }
+.faq summary { list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq .faq-icon { transition: rotate .4s cubic-bezier(.22,1,.36,1); }
+.faq[open] .faq-icon { rotate: 45deg; }
+
+/* ---------------- Range (slider de estágio) ---------------------- */
+.stage-range { appearance: none; background: transparent; height: 2.25rem; cursor: pointer; }
+.stage-range::-webkit-slider-runnable-track { height: 4px; border-radius: 9999px; background: linear-gradient(90deg, #fff var(--p), #ffffff40 var(--p)); }
+.stage-range::-moz-range-track { height: 4px; border-radius: 9999px; background: linear-gradient(90deg, #fff var(--p), #ffffff40 var(--p)); }
+.stage-range::-webkit-slider-thumb { appearance: none; width: 28px; height: 28px; margin-top: -12px; border-radius: 9999px; background: #fff; box-shadow: 0 0 0 6px #ffffff2e, 0 6px 18px #0a1e4073; }
+.stage-range::-moz-range-thumb { width: 28px; height: 28px; border: 0; border-radius: 9999px; background: #fff; }
+
+/* ---------------- utilitários ------------------------------------ */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.mask-x { mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.text-balance { text-wrap: balance; }
