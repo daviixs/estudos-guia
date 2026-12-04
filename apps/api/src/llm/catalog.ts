@@ -1,0 +1,89 @@
+import type { LlmProviderInfo } from "./types.js";
+
+/**
+ * Providers famosos via API token — o usuário escolhe um em Ajustes / LLM_PROVIDER.
+ * OpenRouter é o default de produto (um token → muitos modelos).
+ */
+export const PROVIDER_CATALOG: Record<string, LlmProviderInfo> = {
+  mock: {
+    id: "mock",
+    name: "Mock (local)",
+    auth: "api_key",
+    envKey: "",
+    defaultBaseUrl: "",
+    defaultModel: "local-mock",
+    openaiCompatible: false,
+    docsUrl: "",
+  },
+  openrouter: {
+    id: "openrouter",
+    name: "OpenRouter",
+    auth: "api_key",
+    envKey: "OPENROUTER_API_KEY",
+    defaultBaseUrl: "https://openrouter.ai/api/v1",
+    defaultModel: "openai/gpt-4o-mini",
+    openaiCompatible: true,
+    docsUrl: "https://openrouter.ai/docs",
+  },
+  openai: {
+    id: "openai",
+    name: "OpenAI",
+    auth: "api_key",
+    envKey: "OPENAI_API_KEY",
+    defaultBaseUrl: "https://api.openai.com/v1",
+    defaultModel: "gpt-4o-mini",
+    openaiCompatible: true,
+    docsUrl: "https://platform.openai.com/docs/api-reference",
+  },
+  anthropic: {
+    id: "anthropic",
+    name: "Anthropic (Claude)",
+    auth: "api_key",
+    envKey: "ANTHROPIC_API_KEY",
+    defaultBaseUrl: "https://api.anthropic.com/v1",
+    defaultModel: "claude-sonnet-4-5",
+    openaiCompatible: false,
+    docsUrl: "https://docs.anthropic.com/en/api/getting-started",
+  },
+  google: {
+    id: "google",
+    name: "Google Gemini",
+    auth: "api_key",
+    envKey: "GOOGLE_API_KEY",
+    // Endpoint OpenAI-compatible do Gemini API.
+    defaultBaseUrl: "https://generativelanguage.googleapis.com/v1beta/openai",
+    defaultModel: "gemini-2.0-flash",
+    openaiCompatible: true,
+    docsUrl: "https://ai.google.dev/gemini-api/docs",
+  },
+  groq: {
+    id: "groq",
+    name: "Groq",
+    auth: "api_key",
+    envKey: "GROQ_API_KEY",
+    defaultBaseUrl: "https://api.groq.com/openai/v1",
+    defaultModel: "llama-3.3-70b-versatile",
+    openaiCompatible: true,
+    docsUrl: "https://console.groq.com/docs/api-reference",
+  },
+  deepseek: {
+    id: "deepseek",
+    name: "DeepSeek",
+    auth: "api_key",
+    envKey: "DEEPSEEK_API_KEY",
+    defaultBaseUrl: "https://api.deepseek.com",
+    defaultModel: "deepseek-chat",
+    openaiCompatible: true,
+    docsUrl: "https://api-docs.deepseek.com/",
+  },
+  mistral: {
+    id: "mistral",
+    name: "Mistral",
+    auth: "api_key",
+    envKey: "MISTRAL_API_KEY",
+    defaultBaseUrl: "https://api.mistral.ai/v1",
+    defaultModel: "mistral-small-latest",
+    openaiCompatible: true,
+    docsUrl: "https://docs.mistral.ai/api/",
+  },
+};
