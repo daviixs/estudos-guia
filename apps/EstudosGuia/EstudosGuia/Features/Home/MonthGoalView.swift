@@ -19,7 +19,7 @@ struct MonthGoalView: View {
                         Circle()
                             .trim(from: 0, to: goal.progress)
                             .stroke(
-                                AngularGradient(colors: [Theme.peach, Theme.ember, Theme.peach], center: .center),
+                                AngularGradient(colors: [Theme.accentSoft, Theme.accent, Theme.accentDeep], center: .center),
                                 style: StrokeStyle(lineWidth: 8, lineCap: .round)
                             )
                             .rotationEffect(.degrees(-90))

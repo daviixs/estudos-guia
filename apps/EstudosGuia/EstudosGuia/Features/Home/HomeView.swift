@@ -4,46 +4,56 @@ struct HomeView: View {
     @State private var viewModel = HomeViewModel()
     @State private var pomodoro = PomodoroViewModel()
     @State private var streak = StreakViewModel()
+    @State private var cards = CardsViewModel()
+    @State private var settings = AppSettings.shared
     @State private var sidebarSelection: SidebarItem = .home
     @State private var sessionStubMessage: String?
 
     var body: some View {
-        ZStack {
-            Theme.kyotoDusk.ignoresSafeArea()
-            DigitsBackground().ignoresSafeArea().opacity(0.9)
+        VStack(spacing: 0) {
+            TopNavBar(selection: $sidebarSelection)
 
-            HStack(spacing: 0) {
-                TaskSidebar(selection: $sidebarSelection)
-
-                Group {
-                    switch sidebarSelection {
-                    case .home:
-                        dashboard
-                    case .streak:
-                        StreakView(viewModel: streak)
-                    case .pomodoro:
-                        PomodoroView(home: viewModel, pomodoro: pomodoro)
-                    case .session:
-                        placeholderPanel(
-                            title: "SESSAO LLM",
-                            bodyText: "Perguntas da LLM + resposta escrita entram na proxima fase."
-                        )
-                    case .vault:
-                        placeholderPanel(
-                            title: "ESTUDOS",
-                            bodyText: "Conexao com ESTUDOS/DD-MM-YY em breve."
-                        )
-                    case .settings:
-                        placeholderPanel(
-                            title: "AJUSTES",
-                            bodyText: "Path fixo, LLM e duracao do pomodoro."
-                        )
-                    }
+            Group {
+                switch sidebarSelection {
+                case .home:
+                    dashboard
+                        .task(id: sidebarSelection) {
+                            await viewModel.refreshPlan(cards: cards.cards)
+                        }
+                case .study:
+                    StudyPlannerView(home: viewModel)
+                case .streak:
+                    StreakView(viewModel: streak)
+                case .pomodoro:
+                    PomodoroView(home: viewModel, pomodoro: pomodoro)
+                case .session:
+                    CardsView(viewModel: cards)
+                case .vault:
+                    VaultView(settings: settings)
+                case .settings:
+                    SettingsView(settings: settings)
                 }
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+        }
+        .background(Color.clear)
+        .preferredColorScheme(.dark)
+        .task {
+            // Keychain → API RAM antes das features que usam LLM.
+            _ = try? await EstudosAPIClient().syncLLMKeyFromKeychain(provider: settings.llmProvider)
+
+            async let homeLoad: Void = viewModel.loadFromAPI()
+            async let streakLoad: Void = streak.loadFromAPI()
+            async let pomodoroLoad: Void = pomodoro.loadFromAPI()
+            async let cardsLoad: Void = cards.loadFromAPI()
+            _ = await (homeLoad, streakLoad, pomodoroLoad, cardsLoad)
+            if !viewModel.usesRemoteAPI {
+                viewModel.rebuildTodayPlan(cards: cards.cards)
             }
         }
-        .preferredColorScheme(.dark)
+        .onChange(of: viewModel.studyItems) { _, _ in
+            Task { await viewModel.refreshPlan(cards: cards.cards) }
+        }
         .alert("Em breve", isPresented: Binding(
             get: { sessionStubMessage != nil },
             set: { if !$0 { sessionStubMessage = nil } }
@@ -55,21 +65,43 @@ struct HomeView: View {
     }
 
     private var dashboard: some View {
-        VStack(spacing: Theme.gutter) {
+        let showingDay = viewModel.selectedDay != nil
+        let grid = VStack(spacing: Theme.gutter) {
             HStack(spacing: Theme.gutter) {
                 MonthGoalView(goal: viewModel.monthGoal, monthTitle: viewModel.monthTitle)
+                    .frame(maxWidth: showingDay ? 280 : .infinity)
+
+                MonthCalendarView(
+                    days: viewModel.calendarDays,
+                    monthTitle: viewModel.monthTitle,
+                    selectedDay: viewModel.selectedCalendarDay,
+                    onSelectDay: { viewModel.selectCalendarDay($0) }
+                )
+                .frame(width: 320)
+
+                if let selected = viewModel.selectedDay {
+                    DayDetailView(
+                        day: selected,
+                        log: viewModel.log(for: selected.id),
+                        completedGoals: viewModel.completedGoals(for: selected.id)
+                            ?? streak.goalsCompleted(on: selected.id),
+                        isLoading: viewModel.dayDetailLoading,
+                        onClose: { viewModel.clearCalendarSelection() }
+                    )
                     .frame(maxWidth: .infinity)
-                MonthCalendarView(days: viewModel.calendarDays, monthTitle: viewModel.monthTitle)
-                    .frame(width: 320)
+                    .transition(.move(edge: .trailing).combined(with: .opacity))
+                }
             }
-            .frame(height: 260)
+            .frame(height: showingDay ? 320 : 260)
+            .animation(.spring(response: 0.35, dampingFraction: 0.86), value: viewModel.selectedCalendarDay)
 
             HStack(spacing: Theme.gutter) {
                 TodayPlanView(
                     entries: viewModel.planEntries,
                     progressLabel: viewModel.planProgressLabel,
                     onStartSession: {
-                        sidebarSelection = .pomodoro
+                        sidebarSelection = .session
+                        cards.startSession(dueOnly: true)
                     }
                 )
                 .frame(maxWidth: .infinity)
@@ -80,15 +112,23 @@ struct HomeView: View {
             .frame(maxHeight: .infinity)
         }
         .padding(Theme.gutter)
+
+        return Group {
+            if #available(macOS 26.0, *) {
+                GlassEffectContainer { grid }
+            } else {
+                grid
+            }
+        }
     }
 
     private func placeholderPanel(title: String, bodyText: String) -> some View {
         GlassPanel {
             VStack(alignment: .leading, spacing: 12) {
-                DotMatrixText(text: title, dot: 2.6, gap: 1.1, lit: Theme.peach)
+                DotMatrixText(text: title, dot: 2.6, gap: 1.1, lit: Theme.accent)
                 Text(bodyText)
                     .font(Theme.bodyFont)
-                    .foregroundStyle(Theme.slate)
+                    .foregroundStyle(Theme.muted)
                 Spacer()
             }
         }

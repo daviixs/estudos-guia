@@ -3,6 +3,8 @@ import SwiftUI
 struct MonthCalendarView: View {
     let days: [CalendarDay]
     let monthTitle: String
+    var selectedDay: Date?
+    var onSelectDay: ((CalendarDay) -> Void)?
 
     private let columns = Array(repeating: GridItem(.flexible(), spacing: 4), count: 7)
     private let weekdays = ["S", "T", "Q", "Q", "S", "S", "D"]
@@ -10,10 +12,13 @@ struct MonthCalendarView: View {
     var body: some View {
         GlassPanel {
             VStack(alignment: .leading, spacing: 12) {
-                DotMatrixText(text: "CALENDARIO", dot: 2.6, gap: 1.1, lit: Theme.peach)
+                DotMatrixText(text: "CALENDARIO", dot: 2.6, gap: 1.1, lit: Theme.accent)
                 Text(monthTitle)
                     .font(Theme.metaFont)
                     .foregroundStyle(Theme.textSecondary)
+                Text("Clique num dia para ver o resumo")
+                    .font(Theme.metaFont)
+                    .foregroundStyle(Theme.muted)
 
                 LazyVGrid(columns: columns, spacing: 4) {
                     ForEach(Array(weekdays.enumerated()), id: \.offset) { _, label in
@@ -28,8 +33,8 @@ struct MonthCalendarView: View {
                 }
 
                 HStack(spacing: 12) {
-                    legend(Theme.peach, "OK")
-                    legend(Theme.ember, "FALHOU")
+                    legend(Theme.accent, "OK")
+                    legend(Theme.accentDeep, "FALHOU")
                     legend(Color.white.opacity(0.85), "HOJE")
                 }
             }
@@ -37,20 +42,32 @@ struct MonthCalendarView: View {
     }
 
     private func dayCell(_ day: CalendarDay) -> some View {
-        Text("\(day.dayNumber)")
-            .font(.system(size: 11, weight: day.status == .today ? .bold : .medium, design: .monospaced))
-            .foregroundStyle(foreground(for: day))
+        let isSelected = day.inCurrentMonth
+            && selectedDay.map { Calendar.current.isDate($0, inSameDayAs: day.id) } == true
+
+        return Text("\(day.dayNumber)")
+            .font(.system(size: 11, weight: day.status == .today || isSelected ? .bold : .medium, design: .monospaced))
+            .foregroundStyle(foreground(for: day, selected: isSelected))
             .frame(maxWidth: .infinity, minHeight: 26)
-            .background(background(for: day))
+            .background(background(for: day, selected: isSelected))
             .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
             .overlay(
                 RoundedRectangle(cornerRadius: 6, style: .continuous)
-                    .stroke(day.status == .today ? Theme.peach : .clear, lineWidth: 1.2)
+                    .stroke(
+                        isSelected ? Theme.accentSoft : (day.status == .today ? Theme.accent : .clear),
+                        lineWidth: isSelected ? 1.6 : 1.2
+                    )
             )
             .opacity(day.inCurrentMonth ? 1 : 0.25)
+            .contentShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
+            .onTapGesture {
+                guard day.inCurrentMonth else { return }
+                onSelectDay?(day)
+            }
     }
 
-    private func foreground(for day: CalendarDay) -> Color {
+    private func foreground(for day: CalendarDay, selected: Bool) -> Color {
+        if selected { return Theme.textPrimary }
         switch day.status {
         case .studied, .missed: return Theme.midnight
         case .today: return .white
@@ -58,11 +75,12 @@ struct MonthCalendarView: View {
         }
     }
 
-    private func background(for day: CalendarDay) -> Color {
+    private func background(for day: CalendarDay, selected: Bool) -> Color {
         guard day.inCurrentMonth else { return .clear }
+        if selected { return Theme.accent.opacity(0.35) }
         switch day.status {
-        case .studied: return Theme.peach
-        case .missed: return Theme.ember.opacity(0.9)
+        case .studied: return Theme.accent
+        case .missed: return Theme.accentDeep.opacity(0.9)
         case .today: return Theme.royal
         case .empty: return Color.white.opacity(0.06)
         }

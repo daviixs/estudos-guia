@@ -21,7 +21,7 @@ struct StreakView: View {
     }
 
     private var summaryPanel: some View {
-        GlassPanel(tint: .warm) {
+        GlassPanel {
             VStack(alignment: .leading, spacing: 16) {
                 DotMatrixText(text: "STREAK", dot: 2.6, gap: 1.1, lit: Theme.peach)
 
@@ -83,7 +83,7 @@ struct StreakView: View {
     }
 
     private var createPanel: some View {
-        GlassPanel(tint: .deep) {
+        GlassPanel {
             VStack(alignment: .leading, spacing: 14) {
                 DotMatrixText(
                     text: viewModel.editingGoalID == nil ? "CRIAR META" : "EDITAR META",

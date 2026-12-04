@@ -2,6 +2,7 @@ import SwiftUI
 
 enum SidebarItem: String, CaseIterable, Identifiable {
     case home
+    case study
     case streak
     case vault
     case settings
@@ -13,6 +14,7 @@ enum SidebarItem: String, CaseIterable, Identifiable {
     var symbol: String {
         switch self {
         case .home: "house.fill"
+        case .study: "plus.rectangle.on.folder.fill"
         case .streak: "flame.fill"
         case .vault: "folder.fill"
         case .settings: "gearshape.fill"
@@ -24,79 +26,137 @@ enum SidebarItem: String, CaseIterable, Identifiable {
     var label: String {
         switch self {
         case .home: "Home"
+        case .study: "O que estudar"
         case .streak: "Streak / Metas"
         case .vault: "ESTUDOS"
         case .settings: "Ajustes"
         case .pomodoro: "Pomodoro"
-        case .session: "Sessão LLM"
+        case .session: "Cards / Sessão"
+        }
+    }
+
+    var shortLabel: String {
+        switch self {
+        case .home: "home"
+        case .study: "estudar"
+        case .streak: "metas"
+        case .vault: "vault"
+        case .settings: "ajustes"
+        case .pomodoro: "foco"
+        case .session: "cards"
+        }
+    }
+
+    var description: String {
+        switch self {
+        case .home:
+            "Painel do dia: progresso, calendário, plano e kanban."
+        case .study:
+            "Crie e edite o que vai para o kanban (A estudar / Estudando / Feito)."
+        case .streak:
+            "Crie metas, marque o dia e acompanhe a sequência."
+        case .vault:
+            "Conecte a pasta ESTUDOS e leia as notas .md do dia."
+        case .settings:
+            "Caminho do vault, provedor LLM e preferências do app."
+        case .pomodoro:
+            "Timer de foco com tarefas puxadas do kanban."
+        case .session:
+            "Biblioteca de cards e sessão LLM (3 abertas + 2 fechadas)."
         }
     }
 }
 
-struct TaskSidebar: View {
+/// Top navigation: brand + glass pill tabs (referência Liquid Glass).
+struct TopNavBar: View {
     @Binding var selection: SidebarItem
+    @Namespace private var pillNamespace
 
-    private let mainItems: [SidebarItem] = [.home, .streak, .vault, .settings]
-    private let focusItems: [SidebarItem] = [.pomodoro, .session]
+    private let items: [SidebarItem] = SidebarItem.allCases
 
     var body: some View {
-        VStack(spacing: 8) {
-            Text("EG")
-                .font(.system(size: 13, weight: .bold, design: .monospaced))
-                .foregroundStyle(Theme.peach)
-                .padding(.top, 10)
-                .padding(.bottom, 12)
+        HStack(spacing: 14) {
+            brand
 
-            sectionCaption("tarefas")
-            ForEach(mainItems) { item in
-                sidebarButton(item)
+            Spacer(minLength: 8)
+
+            HStack(spacing: 2) {
+                ForEach(items) { item in
+                    tabButton(item)
+                }
             }
-
-            Rectangle()
-                .fill(Theme.hairline)
-                .frame(width: 28, height: 1)
-                .padding(.vertical, 8)
-
-            sectionCaption("foco")
-            ForEach(focusItems) { item in
-                sidebarButton(item)
-            }
-
-            Spacer()
+            .padding(4)
+            .liquidGlassCapsule()
         }
-        .padding(.vertical, 12)
-        .frame(width: 68)
-        .frame(maxHeight: .infinity)
-        .background(Theme.midnight.opacity(0.72))
-        .overlay(alignment: .trailing) {
-            Rectangle()
-                .fill(Theme.hairline)
-                .frame(width: 1)
-        }
+        .padding(.horizontal, Theme.gutter)
+        .padding(.top, 14)
+        .padding(.bottom, 8)
     }
 
-    private func sectionCaption(_ text: String) -> some View {
-        Text(text)
-            .font(.system(size: 8, weight: .medium, design: .monospaced))
-            .foregroundStyle(Theme.slate.opacity(0.85))
-            .tracking(1)
-            .padding(.bottom, 2)
+    private var brand: some View {
+        HStack(spacing: 10) {
+            ZStack {
+                RoundedRectangle(cornerRadius: 10, style: .continuous)
+                    .fill(Theme.brandMark)
+                Image(systemName: "square.stack.3d.up.fill")
+                    .font(.system(size: 12, weight: .bold))
+                    .foregroundStyle(.white)
+            }
+            .frame(width: 30, height: 30)
+            .shadow(color: Theme.cat1.opacity(0.45), radius: 10, y: 4)
+
+            Text("EstudosGuia")
+                .font(Theme.brandFont)
+                .foregroundStyle(Theme.text)
+                .tracking(-0.2)
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("EstudosGuia")
     }
 
-    private func sidebarButton(_ item: SidebarItem) -> some View {
+    private func tabButton(_ item: SidebarItem) -> some View {
         Button {
-            selection = item
+            withAnimation(.spring(response: 0.32, dampingFraction: 0.86)) {
+                selection = item
+            }
         } label: {
-            Image(systemName: item.symbol)
-                .font(.system(size: 16, weight: .semibold))
-                .foregroundStyle(selection == item ? Theme.midnight : Theme.textPrimary.opacity(0.85))
-                .frame(width: 40, height: 40)
-                .background(
-                    RoundedRectangle(cornerRadius: 12, style: .continuous)
-                        .fill(selection == item ? Theme.peach : Color.clear)
-                )
+            HStack(spacing: 7) {
+                Image(systemName: item.symbol)
+                    .font(.system(size: 12, weight: .semibold))
+                Text(item.shortLabel)
+                    .font(Theme.navFont)
+            }
+            .foregroundStyle(selection == item ? Theme.text : Theme.muted)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 9)
+            .background {
+                if selection == item {
+                    Capsule()
+                        .fill(
+                            LinearGradient(
+                                colors: [
+                                    Color.white.opacity(0.26),
+                                    Color.white.opacity(0.08)
+                                ],
+                                startPoint: .top,
+                                endPoint: .bottom
+                            )
+                        )
+                        .overlay {
+                            Capsule()
+                                .strokeBorder(Theme.edgeHighlight.opacity(0.7), lineWidth: 1)
+                        }
+                        .matchedGeometryEffect(id: "nav-pill", in: pillNamespace)
+                }
+            }
+            .contentShape(Capsule())
         }
         .buttonStyle(.plain)
-        .help(item.label)
+        .help("\(item.label)\n\(item.description)")
+        .accessibilityLabel(item.label)
+        .accessibilityHint(item.description)
+        .accessibilityAddTraits(selection == item ? .isSelected : [])
     }
 }
+
+typealias TaskSidebar = TopNavBar

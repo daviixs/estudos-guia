@@ -9,8 +9,10 @@ struct TodayPlanView: View {
         GlassPanel {
             VStack(alignment: .leading, spacing: 14) {
                 VStack(alignment: .leading, spacing: 8) {
-                    DotMatrixText(text: "PLANO DE HOJE", dot: 2.6, gap: 1.1, lit: Theme.peach)
-                    DotMatrixText(text: "REVISOES", dot: 2.2, gap: 1.0, lit: Theme.textPrimary.opacity(0.85))
+                    DotMatrixText(text: "PLANO DE HOJE", dot: 2.6, gap: 1.1, lit: Theme.accent)
+                    Text("Revisões devidas + kanban")
+                        .font(Theme.metaFont)
+                        .foregroundStyle(Theme.muted)
                     Text(progressLabel)
                         .font(Theme.metaFont)
                         .foregroundStyle(Theme.slate)
@@ -32,9 +34,9 @@ struct TodayPlanView: View {
                     }
                     .padding(.horizontal, 16)
                     .padding(.vertical, 12)
-                    .background(Theme.ember)
-                    .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-                    .shadow(color: Theme.ember.opacity(0.45), radius: 12, y: 4)
+                    .background(Theme.accent)
+                    .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+                    .shadow(color: Theme.accent.opacity(0.45), radius: 12, y: 4)
                 }
                 .buttonStyle(.plain)
             }
