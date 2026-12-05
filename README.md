@@ -10,7 +10,7 @@
   <a href="https://recall.davixs.com.br">Site</a> ·
   <a href="https://github.com/daviixs/recall/releases/latest">Download</a> ·
   <a href="#por-que-recall">Por quê</a> ·
-  <a href="#quick-start">Quick start</a> ·
+  <a href="#como-usar">Como usar</a> ·
   <a href="#features">Features</a> ·
   <a href="#repositório">Repositório</a> ·
   <a href="docs/design/design.md">Design</a> ·
@@ -44,30 +44,19 @@ Você escreve notas `.md` em pastas por dia no vault (`ESTUDOS/DD-MM-YY`). O ReC
 - **Vault local.** Caminho configurável para a raiz `ESTUDOS/`; o conteúdo fica no Mac, sem sync obrigatório.
 - **Dashboard de estudo.** Home com progresso, calendário, plano de hoje, kanban, pomodoro, streaks e vault.
 
-## Quick start
+## Como usar
 
-### 1. API
+Não precisa rodar backend local. A API já está em [api.recall.davixs.com.br](https://api.recall.davixs.com.br).
 
-```bash
-cd apps/api
-cp .env.example .env   # OPENROUTER_API_KEY quando for usar LLM real; sem key → mock
-npm install
-npm run dev
-```
+1. **Baixe o DMG** — [ReCall 0.1.0](https://github.com/daviixs/recall/releases/download/v0.1.0/ReCall-0.1.0.dmg) (ou a [última release](https://github.com/daviixs/recall/releases/latest)).
+2. **Instale** — abra o DMG e arraste `ReCall.app` para **Applications**.
+3. **API key** — abra o app → **Ajustes** → escolha o provider (default **OpenRouter**) → cole a key → **Guardar no Keychain**.
+4. **Vault** — em **Ajustes**, aponte a raiz da pasta `ESTUDOS/` (subpastas `DD-MM-YY` ou `DD-MM-YYYY` com os `.md` do dia).
+5. **Estude** — no **Vault**, escolha o dia → gere o pacote de perguntas → responda na sessão.
 
-Base: `http://127.0.0.1:8787`
+Pronto: o app fala com a API remota; as notas ficam só no seu Mac.
 
-### 2. App macOS
-
-```bash
-cd apps/ReCall
-xcodegen generate
-open ReCall.xcodeproj
-```
-
-No Xcode: rode o target **ReCall**. Em **ajustes**, aponte a raiz do vault (pasta `ESTUDOS/` com subpastas `DD-MM-YY` ou `DD-MM-YYYY`).
-
-> Exemplos sanitizados: [`vault-samples/`](vault-samples). Nunca commite path pessoal nem API keys.
+> Exemplos sanitizados de notas: [`vault-samples/`](vault-samples). Nunca compartilhe sua API key.
 
 ## Features
 
@@ -98,9 +87,13 @@ No Xcode: rode o target **ReCall**. Em **ajustes**, aponte a raiz do vault (past
 
 ## Development
 
+Para contribuir / rodar local:
+
 ```bash
 # API
-cd apps/api && npm run typecheck && npm test
+cd apps/api
+cp .env.example .env   # OPENROUTER_API_KEY opcional em dev
+npm install && npm run dev   # http://127.0.0.1:8787
 
 # App
 cd apps/ReCall && xcodegen generate && open ReCall.xcodeproj
