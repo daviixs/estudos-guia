@@ -32,14 +32,16 @@ final class AppSettings {
         didSet { UserDefaults.standard.set(lastVaultDayFolder, forKey: Keys.lastVaultDayFolder) }
     }
 
+    static let defaultAPIBaseURL = "https://api.recall.davixs.com.br"
+
     var apiBaseURLValue: URL {
         URL(string: apiBaseURL.trimmingCharacters(in: .whitespacesAndNewlines))
-            ?? URL(string: "http://127.0.0.1:8787")!
+            ?? URL(string: Self.defaultAPIBaseURL)!
     }
 
     private init() {
         let defaults = UserDefaults.standard
-        self.apiBaseURL = defaults.string(forKey: Keys.apiBaseURL) ?? "http://127.0.0.1:8787"
+        self.apiBaseURL = defaults.string(forKey: Keys.apiBaseURL) ?? Self.defaultAPIBaseURL
         self.llmProvider = defaults.string(forKey: Keys.llmProvider) ?? "openrouter"
         self.vaultPath = defaults.string(forKey: Keys.vaultPath) ?? ""
         self.lastVaultDayFolder = defaults.string(forKey: Keys.lastVaultDayFolder) ?? ""

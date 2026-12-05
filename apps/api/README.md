@@ -2,7 +2,16 @@
 
 Backend TypeScript: **Home** + **Cards** + **adapters LLM**.
 
-## Rodar
+## Produção (VPS / Coolify)
+
+URL de produto: `https://api.recall.davixs.com.br`
+
+- Escuta `HOST=0.0.0.0` (Docker).
+- SQLite em `DATA_DIR` (volume persistente, ex. `/app/data`).
+- **Sem** `ESTUDOS_ROOT` na VPS — o Mac lê o vault local e envia o markdown do dia em `POST /api/cards/packs` (`body` + `dayFolder`).
+- Keys LLM: Keychain no Mac → `POST /api/llm/keys` (RAM).
+
+## Rodar (dev local)
 
 ```bash
 cd apps/api
@@ -11,7 +20,7 @@ npm install
 npm run dev
 ```
 
-Base: `http://127.0.0.1:8787`
+Base local: `http://127.0.0.1:8787` (sobrescreva a URL no app em Ajustes).
 
 ## LLM (fatia 2 — adapter + structured output)
 

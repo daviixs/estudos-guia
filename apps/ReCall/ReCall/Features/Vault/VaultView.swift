@@ -41,7 +41,7 @@ struct VaultView: View {
                         Button {
                             Task { await refreshAll() }
                         } label: {
-                            Text(isBusy ? "…" : "SYNC")
+                            Text(isBusy ? "…" : "ATUALIZAR")
                                 .font(Theme.metaFont)
                                 .foregroundStyle(Theme.bg)
                                 .padding(.horizontal, 12)
@@ -81,7 +81,7 @@ struct VaultView: View {
                         }
                         .buttonStyle(.plain)
                         .disabled(isBusy)
-                        Text("Usa os .md de \(selectedDay) na LLM.")
+                        Text("Lê os .md de \(selectedDay) no Mac e envia pra API.")
                             .font(Theme.metaFont)
                             .foregroundStyle(Theme.muted)
                     }
@@ -299,9 +299,8 @@ struct VaultView: View {
         isBusy = true
         defer { isBusy = false }
         do {
-            status = try await api.setVaultRoot(path)
-            message = "Vault sincronizado."
-            await loadDaysAndRoot()
+            try refreshLocalVault(root: path)
+            message = "Vault local pronto."
         } catch {
             message = error.localizedDescription
         }
@@ -312,29 +311,80 @@ struct VaultView: View {
         defer { isBusy = false }
         do {
             let path = settings.vaultPath.trimmingCharacters(in: .whitespacesAndNewlines)
-            if !path.isEmpty {
-                status = try await api.setVaultRoot(path)
-            } else {
-                status = try await api.fetchVaultStatus()
-                if let remote = status?.rootPath, !remote.isEmpty {
-                    settings.vaultPath = remote
-                }
+            guard !path.isEmpty else {
+                status = nil
+                days = []
+                rootFiles = []
+                dayFiles = []
+                message = "Defina a pasta ESTUDOS no Mac."
+                return
             }
-            await loadDaysAndRoot()
-            message = status?.readable == true ? "OK" : (status?.error ?? "Vault nao configurado")
+            try refreshLocalVault(root: path)
+            message = "OK · vault no Mac · API \(settings.apiBaseURL)"
         } catch {
             message = error.localizedDescription
         }
     }
 
+    private func refreshLocalVault(root: String) throws {
+        let dayNames = try LocalVaultReader.listDays(root: root)
+        days = try dayNames.map { folder in
+            let count = try LocalVaultReader.listMarkdownFiles(root: root, dayFolder: folder).count
+            return APIVaultDay(folder: folder, markdownCount: count)
+        }
+        rootFiles = try listRootMarkdown(root: root)
+        status = APIVaultStatus(
+            configured: true,
+            rootPath: root,
+            exists: true,
+            readable: true,
+            dayFolderCount: days.count,
+            rootMarkdownCount: rootFiles.count,
+            error: nil
+        )
+        if let selectedDay {
+            dayFiles = try mapDayFiles(root: root, day: selectedDay)
+        }
+    }
+
+    private func listRootMarkdown(root: String) throws -> [APIVaultFile] {
+        let url = URL(fileURLWithPath: (root as NSString).expandingTildeInPath, isDirectory: true)
+        let files = try FileManager.default.contentsOfDirectory(
+            at: url,
+            includingPropertiesForKeys: [.fileSizeKey, .contentModificationDateKey],
+            options: [.skipsHiddenFiles]
+        )
+        return try files
+            .filter { $0.pathExtension.lowercased() == "md" }
+            .sorted { $0.lastPathComponent.localizedStandardCompare($1.lastPathComponent) == .orderedAscending }
+            .map { try mapFile($0, relativePath: $0.lastPathComponent) }
+    }
+
+    private func mapDayFiles(root: String, day: String) throws -> [APIVaultFile] {
+        try LocalVaultReader.listMarkdownFiles(root: root, dayFolder: day).map { url in
+            try mapFile(url, relativePath: "\(day)/\(url.lastPathComponent)")
+        }
+    }
+
+    private func mapFile(_ url: URL, relativePath: String) throws -> APIVaultFile {
+        let values = try url.resourceValues(forKeys: [.fileSizeKey, .contentModificationDateKey])
+        let content = (try? String(contentsOf: url, encoding: .utf8)) ?? ""
+        let preview = String(content.prefix(120))
+            .replacingOccurrences(of: "\n", with: " ")
+        return APIVaultFile(
+            name: url.lastPathComponent,
+            relativePath: relativePath,
+            sizeBytes: values.fileSize ?? content.utf8.count,
+            modifiedAt: values.contentModificationDate,
+            preview: preview
+        )
+    }
+
     private func loadDaysAndRoot() async {
         do {
-            let listed = try await api.fetchVaultDays()
-            days = listed.days
-            rootFiles = try await api.fetchVaultRootFiles().files
-            if let selectedDay {
-                await loadDayFiles(selectedDay)
-            }
+            let path = settings.vaultPath.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard !path.isEmpty else { return }
+            try refreshLocalVault(root: path)
         } catch {
             days = []
             rootFiles = []
@@ -344,7 +394,8 @@ struct VaultView: View {
 
     private func loadRootFiles() async {
         do {
-            rootFiles = try await api.fetchVaultRootFiles().files
+            let path = settings.vaultPath.trimmingCharacters(in: .whitespacesAndNewlines)
+            rootFiles = try listRootMarkdown(root: path)
         } catch {
             rootFiles = []
             message = error.localizedDescription
@@ -353,7 +404,8 @@ struct VaultView: View {
 
     private func loadDayFiles(_ day: String) async {
         do {
-            dayFiles = try await api.fetchVaultDayFiles(day: day).files
+            let path = settings.vaultPath.trimmingCharacters(in: .whitespacesAndNewlines)
+            dayFiles = try mapDayFiles(root: path, day: day)
         } catch {
             dayFiles = []
             message = error.localizedDescription
@@ -362,7 +414,18 @@ struct VaultView: View {
 
     private func openNote(_ relativePath: String) async {
         do {
-            selectedNote = try await api.fetchVaultNote(path: relativePath)
+            let path = settings.vaultPath.trimmingCharacters(in: .whitespacesAndNewlines)
+            let url = URL(fileURLWithPath: (path as NSString).expandingTildeInPath)
+                .appendingPathComponent(relativePath)
+            let content = try String(contentsOf: url, encoding: .utf8)
+            let day = relativePath.split(separator: "/").first.map(String.init)
+            selectedNote = APIVaultNote(
+                name: url.lastPathComponent,
+                relativePath: relativePath,
+                dayFolder: day.flatMap { LocalVaultReader.isDayFolder($0) ? $0 : nil },
+                content: content,
+                sizeBytes: content.utf8.count
+            )
         } catch {
             message = error.localizedDescription
         }
@@ -372,8 +435,10 @@ struct VaultView: View {
         isBusy = true
         defer { isBusy = false }
         do {
+            let root = settings.vaultPath.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard !root.isEmpty else { throw LocalVaultError.vaultPathMissing }
             settings.lastVaultDayFolder = dayFolder
-            let pack = try await api.generatePack(dayFolder: dayFolder)
+            let pack = try await api.generatePackFromLocalDay(root: root, dayFolder: dayFolder)
             let level = pack.difficulty.map { "N\($0)/5 · " } ?? ""
             message = "Pacote \(level)\(pack.cards.count) cards · \(pack.provider)/\(pack.model) · \(dayFolder)"
         } catch {

@@ -28,7 +28,7 @@ struct SettingsView: View {
 
                 sectionCard(title: "Conexão") {
                     fieldLabel("URL da API")
-                    settingsField("http://127.0.0.1:8787", text: $settings.apiBaseURL)
+                    settingsField(AppSettings.defaultAPIBaseURL, text: $settings.apiBaseURL)
 
                     fieldLabel("Pasta Estudos (vault)")
                     settingsField("/caminho/para/Estudos", text: $settings.vaultPath)

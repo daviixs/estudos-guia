@@ -310,6 +310,12 @@ final class EstudosAPIClient {
         return try await post("/api/cards/packs", body: payload)
     }
 
+    /// Lê o dia no disco do Mac e envia o markdown para a API (VPS não tem o vault).
+    func generatePackFromLocalDay(root: String, dayFolder: String) async throws -> APIGeneratePackResponse {
+        let day = try LocalVaultReader.concatDayMarkdown(root: root, dayFolder: dayFolder)
+        return try await generatePack(title: day.title, body: day.body, dayFolder: day.dayFolder)
+    }
+
     func answerCard(id: UUID, answer: String) async throws -> APIAnswerResponse {
         try await post("/api/cards/\(id.uuidString)/answer", body: ["answer": answer])
     }

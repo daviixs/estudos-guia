@@ -50,7 +50,14 @@ cardsRoutes.post(
       return c.json(pack, 201);
     } catch (err) {
       const message = err instanceof Error ? err.message : "pack_failed";
-      return c.json({ error: "generate_pack_failed", message }, 502);
+      const code =
+        typeof err === "object" &&
+        err !== null &&
+        "status" in err &&
+        (err as { status: unknown }).status === 400
+          ? 400
+          : 502;
+      return c.json({ error: "generate_pack_failed", message }, code);
     }
   },
 );

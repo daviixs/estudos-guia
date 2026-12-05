@@ -113,7 +113,15 @@ final class CardsViewModel {
         }()
 
         do {
-            let pack = try await api.generatePack(dayFolder: folder)
+            let pack: APIGeneratePackResponse
+            let root = settings.vaultPath.trimmingCharacters(in: .whitespacesAndNewlines)
+            if let folder, !root.isEmpty {
+                pack = try await api.generatePackFromLocalDay(root: root, dayFolder: folder)
+            } else if let folder {
+                throw LocalVaultError.vaultPathMissing
+            } else {
+                pack = try await api.generatePack()
+            }
             usesRemoteAPI = true
             activeProviderLabel = pack.provider
             lastPackDifficulty = pack.difficulty

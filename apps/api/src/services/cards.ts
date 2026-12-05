@@ -21,7 +21,7 @@ import { DAY_FOLDER_RE } from "../schemas/vault.js";
 import { nextPackDifficulty } from "./pack-difficulty.js";
 import { recordDayEvent } from "./day-log.js";
 import { scheduleCard } from "./srs.js";
-import { listMarkdownInDay, readVaultNote } from "./vault.js";
+import { getConfiguredRoot, listMarkdownInDay, readVaultNote } from "./vault.js";
 
 type CardsState = {
   notes: StudyNote[];
@@ -189,7 +189,8 @@ export function buildPackQueue(now = new Date()): FlashCardPublic[] {
 
 /**
  * Gera pacote 3+2.
- * Se `dayFolder` vier preenchido, lê todos os `.md` daquele dia no vault.
+ * Preferência: `body` enviado pelo Mac (client_day).
+ * Fallback de dev: só `dayFolder` + vault local no host da API.
  */
 export async function generatePack(input?: {
   noteId?: string;
@@ -202,15 +203,34 @@ export async function generatePack(input?: {
   note: StudyNote;
   provider: string;
   model: string;
-  source: "vault_day" | "manual";
+  source: "client_day" | "vault_day" | "manual";
   difficulty: number;
 }> {
   ensureHydrated();
 
   let note: StudyNote;
-  let source: "vault_day" | "manual" = "manual";
+  let source: "client_day" | "vault_day" | "manual" = "manual";
 
-  if (input?.dayFolder && !input.body) {
+  const body = input?.body?.trim() ?? "";
+  if (body) {
+    const dayFolder = input?.dayFolder?.trim() || "hoje";
+    note = {
+      id: cryptoRandom(),
+      title: input?.title?.trim() || `Notas ${dayFolder}`,
+      body,
+      sourcePath: `${dayFolder}/`,
+      dayFolder,
+    };
+    source = "client_day";
+  } else if (input?.dayFolder) {
+    if (!getConfiguredRoot()) {
+      throw Object.assign(
+        new Error(
+          "pack_requires_body: envie o markdown do dia (body) — vault remoto nao esta disponivel na VPS",
+        ),
+        { status: 400 },
+      );
+    }
     note = await noteFromVaultDay(input.dayFolder);
     source = "vault_day";
   } else {
