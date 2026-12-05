@@ -33,9 +33,8 @@ final class CardsViewModel {
     init(api: EstudosAPIClient = EstudosAPIClient(), settings: AppSettings = .shared) {
         self.api = api
         self.settings = settings
-        let seed = Self.makeSeed()
-        self.notes = seed.notes
-        self.cards = seed.cards
+        self.notes = []
+        self.cards = []
     }
 
     var openCount: Int { cards.filter { $0.kind == .open }.count }
@@ -96,8 +95,10 @@ final class CardsViewModel {
             statusMessage = "API · \(activeProviderLabel)"
         } catch {
             usesRemoteAPI = false
-            activeProviderLabel = "local"
-            statusMessage = "Offline — mock local (\(error.localizedDescription))"
+            notes = []
+            cards = []
+            activeProviderLabel = "—"
+            statusMessage = "API indisponivel: \(error.localizedDescription)"
         }
     }
 
@@ -113,21 +114,17 @@ final class CardsViewModel {
         }()
 
         do {
-            let pack: APIGeneratePackResponse
             let root = settings.vaultPath.trimmingCharacters(in: .whitespacesAndNewlines)
-            if let folder, !root.isEmpty {
-                pack = try await api.generatePackFromLocalDay(root: root, dayFolder: folder)
-            } else if let folder {
-                throw LocalVaultError.vaultPathMissing
-            } else {
-                pack = try await api.generatePack()
+            guard let folder else {
+                throw LocalVaultError.dayNotFound("(escolha um dia no Vault)")
             }
+            guard !root.isEmpty else { throw LocalVaultError.vaultPathMissing }
+
+            let pack = try await api.generatePackFromLocalDay(root: root, dayFolder: folder)
             usesRemoteAPI = true
             activeProviderLabel = pack.provider
             lastPackDifficulty = pack.difficulty
-            if let folder {
-                settings.lastVaultDayFolder = folder
-            }
+            settings.lastVaultDayFolder = folder
 
             if let library = try? await api.fetchLibrary() {
                 notes = library.notes.map { $0.toDomain() }
@@ -137,9 +134,8 @@ final class CardsViewModel {
                 cards = pack.cards.map { $0.toDomain() }
             }
 
-            let source = folder.map { "dia \($0)" } ?? "texto mock"
             let level = pack.difficulty.map { "N\($0)/5 · " } ?? ""
-            statusMessage = "Pacote \(level)\(source) via \(pack.provider) · \(pack.model)"
+            statusMessage = "Pacote \(level)dia \(folder) via \(pack.provider) · \(pack.model)"
         } catch {
             statusMessage = "Falha ao gerar pacote: \(error.localizedDescription)"
         }
@@ -151,23 +147,21 @@ final class CardsViewModel {
     }
 
     func startPackSessionAsync() async {
-        if usesRemoteAPI {
-            do {
-                let queue = try await api.fetchSessionQueue()
-                beginSession(with: queue.cards.map { $0.toDomain() })
+        guard usesRemoteAPI else {
+            statusMessage = "Conecte a API para iniciar a sessao."
+            return
+        }
+        do {
+            let queue = try await api.fetchSessionQueue()
+            let mapped = queue.cards.map { $0.toDomain() }
+            guard !mapped.isEmpty else {
+                statusMessage = "Nenhum card devido na API."
                 return
-            } catch {
-                statusMessage = "Fila remota falhou — usando local."
             }
+            beginSession(with: mapped)
+        } catch {
+            statusMessage = "Fila remota falhou: \(error.localizedDescription)"
         }
-
-        let open = Array(cards.filter { $0.kind == .open && $0.isDue }.prefix(LLMQuestionPack.openCount))
-        let closed = Array(cards.filter { $0.kind == .closed && $0.isDue }.prefix(LLMQuestionPack.closedCount))
-        var queue = open + closed
-        if queue.count < LLMQuestionPack.totalCount {
-            queue = Array(cards.prefix(LLMQuestionPack.totalCount))
-        }
-        beginSession(with: queue)
     }
 
     func startSession(dueOnly: Bool = true) {
@@ -199,36 +193,27 @@ final class CardsViewModel {
     }
 
     func submitAnswerAsync() async {
-        guard var card = currentCard, !showingFeedback, !isSubmitting else { return }
+        guard let card = currentCard, !showingFeedback, !isSubmitting else { return }
         let answer = card.kind == .closed ? (selectedOption ?? "") : draftAnswer
         isSubmitting = true
         defer { isSubmitting = false }
 
-        // Online: SRS só na API (card já vem agendado). Offline: SM-2 lite local.
-        if usesRemoteAPI {
-            do {
-                let outcome = try await api.answerCard(id: card.id, answer: answer)
-                let scheduled = outcome.card.toDomain()
-                upsert(scheduled)
-                lastResult = outcome.result.toDomain()
-                showingFeedback = true
-                sessionCompletedCount += 1
-                activeProviderLabel = outcome.provider
-                statusMessage = "SRS · API (\(outcome.provider))"
-                return
-            } catch {
-                statusMessage = "Correcao remota falhou — SRS local (fallback)."
-            }
+        guard usesRemoteAPI else {
+            statusMessage = "Conecte a API para corrigir."
+            return
         }
-
-        let result = AnswerGrader.grade(card: card, userAnswer: answer)
-        card.lastUserAnswer = answer
-        card.lastFeedback = result.feedback
-        let scheduled = SRSScheduler.schedule(card: card, grade: result.grade)
-        upsert(scheduled)
-        lastResult = result
-        showingFeedback = true
-        sessionCompletedCount += 1
+        do {
+            let outcome = try await api.answerCard(id: card.id, answer: answer)
+            let scheduled = outcome.card.toDomain()
+            upsert(scheduled)
+            lastResult = outcome.result.toDomain()
+            showingFeedback = true
+            sessionCompletedCount += 1
+            activeProviderLabel = outcome.provider
+            statusMessage = "SRS · API (\(outcome.provider))"
+        } catch {
+            statusMessage = "Correcao remota falhou: \(error.localizedDescription)"
+        }
     }
 
     func advanceAfterFeedback() {
@@ -263,73 +248,4 @@ final class CardsViewModel {
         }
     }
 
-    /// Fallback local se a API estiver offline.
-    private static func makeSeed() -> (notes: [StudyNote], cards: [FlashCard]) {
-        let note = StudyNote(
-            title: "SwiftUI + SRS",
-            body: """
-            SwiftUI usa uma hierarquia de views declarativa.
-            @State controla estado local da tela.
-            SRS agenda revisoes pelo intervalo e facilidade.
-            O vault diario fica em ESTUDOS/DD-MM-YY.
-            """,
-            sourcePath: "ESTUDOS/02-12-26/swiftui.md",
-            dayFolder: "02-12-26"
-        )
-
-        let open: [FlashCard] = [
-            FlashCard(
-                kind: .open,
-                question: "O que controla estado local de uma tela em SwiftUI?",
-                referenceAnswer: "@State controla estado local da tela",
-                noteID: note.id,
-                sourcePath: note.sourcePath
-            ),
-            FlashCard(
-                kind: .open,
-                question: "Como o SwiftUI descreve a interface?",
-                referenceAnswer: "Hierarquia de views declarativa",
-                noteID: note.id,
-                sourcePath: note.sourcePath
-            ),
-            FlashCard(
-                kind: .open,
-                question: "O que o SRS usa para remarcar um cartao?",
-                referenceAnswer: "Intervalo e facilidade",
-                noteID: note.id,
-                sourcePath: note.sourcePath
-            )
-        ]
-
-        let closed: [FlashCard] = [
-            FlashCard(
-                kind: .closed,
-                question: "Qual pasta diaria o app le no vault?",
-                referenceAnswer: "ESTUDOS/DD-MM-YY",
-                options: [
-                    "NOTES/YYYY-MM-DD",
-                    "ESTUDOS/DD-MM-YY",
-                    "VAULT/hoje",
-                    "OBSIDIAN/daily"
-                ],
-                noteID: note.id,
-                sourcePath: note.sourcePath
-            ),
-            FlashCard(
-                kind: .closed,
-                question: "Quantas perguntas a LLM gera por pacote?",
-                referenceAnswer: "3 abertas e 2 fechadas",
-                options: [
-                    "5 abertas",
-                    "2 abertas e 3 fechadas",
-                    "3 abertas e 2 fechadas",
-                    "10 cloze"
-                ],
-                noteID: note.id,
-                sourcePath: note.sourcePath
-            )
-        ]
-
-        return (notes: [note], cards: open + closed)
-    }
 }

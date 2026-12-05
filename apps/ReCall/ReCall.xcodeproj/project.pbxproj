@@ -34,6 +34,7 @@
 		C7914A0ADC598F31BA931DF2 /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A34BF1396F6EA2E2696FBA1 /* AppSettings.swift */; };
 		CC6862FFA98BD63DF41B084C /* StreakModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26731EDC6C868ED96E5A7E0E /* StreakModels.swift */; };
 		D039934FB12A7906C12BF777 /* EstudosAPIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF6D317D3A72EDDEDDAEEB7F /* EstudosAPIClient.swift */; };
+		A1B2C3D4E5F60718293A4B5C /* LocalVaultReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2C3D4E5F60718293A4B5C6D /* LocalVaultReader.swift */; };
 		E031932376895EBC79C19591 /* DayDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 906617BA973CEA99B4DD8951 /* DayDetailView.swift */; };
 		E1461B0219E57DFB061E67C2 /* HomeModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 739C2DE27C89F17E021FD2FA /* HomeModels.swift */; };
 		E9D32E6825560FD2B19F68E0 /* StudyKanbanView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF45B78FA3AEC000FDA3AC43 /* StudyKanbanView.swift */; };
@@ -80,6 +81,7 @@
 		C7116D79FD34A726158C3D32 /* ReCall.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ReCall.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		CF25D3DAA004736046A4621C /* MonthGoalView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonthGoalView.swift; sourceTree = "<group>"; };
 		CF6D317D3A72EDDEDDAEEB7F /* EstudosAPIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EstudosAPIClient.swift; sourceTree = "<group>"; };
+		B2C3D4E5F60718293A4B5C6D /* LocalVaultReader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalVaultReader.swift; sourceTree = "<group>"; };
 		DE1B157E5745ADEC41EDAFAA /* PomodoroViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PomodoroViewModel.swift; sourceTree = "<group>"; };
 		E16A94BD3F702EAB8D2B0013 /* PomodoroView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PomodoroView.swift; sourceTree = "<group>"; };
 		ED83D91CEEDB8A17F073199F /* VaultView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VaultView.swift; sourceTree = "<group>"; };
@@ -239,6 +241,7 @@
 				0A34BF1396F6EA2E2696FBA1 /* AppSettings.swift */,
 				CF6D317D3A72EDDEDDAEEB7F /* EstudosAPIClient.swift */,
 				9EB3259C29DCB333CCCA1F14 /* KeychainStore.swift */,
+				B2C3D4E5F60718293A4B5C6D /* LocalVaultReader.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -322,6 +325,7 @@
 				76B2F6385A487871612424D4 /* DotMatrixText.swift in Sources */,
 				D039934FB12A7906C12BF777 /* EstudosAPIClient.swift in Sources */,
 				81B7DC57C499A7F492C7DBF3 /* FlipDiskMatrix.swift in Sources */,
+				A1B2C3D4E5F60718293A4B5C /* LocalVaultReader.swift in Sources */,
 				8FEA86E21F2C51674D316281 /* HalftoneBackgroundView.swift in Sources */,
 				E1461B0219E57DFB061E67C2 /* HomeModels.swift in Sources */,
 				94044C1C65712A938417A553 /* HomeView.swift in Sources */,

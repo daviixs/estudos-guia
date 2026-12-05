@@ -47,7 +47,7 @@ final class PomodoroViewModel {
             }
         } catch {
             usesRemoteAPI = false
-            statusMessage = "Pomodoro offline — local"
+            statusMessage = "API indisponivel: \(error.localizedDescription)"
         }
     }
 

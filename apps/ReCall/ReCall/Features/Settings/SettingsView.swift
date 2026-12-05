@@ -17,8 +17,7 @@ struct SettingsView: View {
         "google",
         "groq",
         "deepseek",
-        "mistral",
-        "mock"
+        "mistral"
     ]
 
     var body: some View {
@@ -53,39 +52,37 @@ struct SettingsView: View {
                         Task { await injectKeychainIfNeeded() }
                     }
 
-                    Text("Default: OpenRouter. Sem key (Keychain ou .env) → mock.")
+                    Text("Default: OpenRouter. Guarde a API key no Keychain do Mac.")
                         .font(Theme.metaFont)
                         .foregroundStyle(Theme.muted)
                         .fixedSize(horizontal: false, vertical: true)
 
-                    if settings.llmProvider != "mock" {
-                        fieldLabel("API key (Keychain)")
-                        SecureField("cola a key aqui — não fica no git", text: $draftKey)
-                            .textFieldStyle(.plain)
-                            .font(Theme.bodyFont)
-                            .padding(10)
-                            .background(fieldBackground)
-                            .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-                            .overlay(
-                                RoundedRectangle(cornerRadius: 10, style: .continuous)
-                                    .stroke(Theme.hairline, lineWidth: 1)
-                            )
+                    fieldLabel("API key (Keychain)")
+                    SecureField("cola a key aqui — não fica no git", text: $draftKey)
+                        .textFieldStyle(.plain)
+                        .font(Theme.bodyFont)
+                        .padding(10)
+                        .background(fieldBackground)
+                        .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 10, style: .continuous)
+                                .stroke(Theme.hairline, lineWidth: 1)
+                        )
 
-                        Text(keychainStatusLabel)
-                            .font(Theme.metaFont)
-                            .foregroundStyle(Theme.muted)
-                            .fixedSize(horizontal: false, vertical: true)
+                    Text(keychainStatusLabel)
+                        .font(Theme.metaFont)
+                        .foregroundStyle(Theme.muted)
+                        .fixedSize(horizontal: false, vertical: true)
 
-                        HStack(spacing: 10) {
-                            primaryButton(
-                                isBusy ? "…" : "GUARDAR NO KEYCHAIN",
-                                disabled: isBusy || draftKey.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-                            ) {
-                                Task { await saveKey() }
-                            }
-                            secondaryButton("REMOVER", disabled: isBusy || !keychainHasKey) {
-                                Task { await removeKey() }
-                            }
+                    HStack(spacing: 10) {
+                        primaryButton(
+                            isBusy ? "…" : "GUARDAR NO KEYCHAIN",
+                            disabled: isBusy || draftKey.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                        ) {
+                            Task { await saveKey() }
+                        }
+                        secondaryButton("REMOVER", disabled: isBusy || !keychainHasKey) {
+                            Task { await removeKey() }
                         }
                     }
                 }
@@ -110,7 +107,7 @@ struct SettingsView: View {
                     if let llmStatus {
                         Divider().overlay(Theme.hairline)
 
-                        Text("Ativo: \(llmStatus.active)\(llmStatus.fallbackToMock ? " (fallback mock)" : "")")
+                        Text("Ativo: \(llmStatus.active)\(llmStatus.fallbackToMock ? " (sem key)" : "")")
                             .font(Theme.bodyFont)
                             .foregroundStyle(Theme.textPrimary)
                         Text("Modelo: \(llmStatus.model ?? "—")")
@@ -256,7 +253,6 @@ struct SettingsView: View {
         case "groq": "Groq"
         case "deepseek": "DeepSeek"
         case "mistral": "Mistral"
-        case "mock": "Mock local"
         default: id
         }
     }
@@ -271,12 +267,10 @@ struct SettingsView: View {
     }
 
     private func refreshKeychainFlag() {
-        keychainHasKey = settings.llmProvider != "mock"
-            && KeychainStore.hasLLMKey(provider: settings.llmProvider)
+        keychainHasKey = KeychainStore.hasLLMKey(provider: settings.llmProvider)
     }
 
     private func injectKeychainIfNeeded() async {
-        guard settings.llmProvider != "mock" else { return }
         do {
             if let status = try await api.syncLLMKeyFromKeychain(provider: settings.llmProvider) {
                 llmStatus = status

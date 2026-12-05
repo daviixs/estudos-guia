@@ -19,7 +19,7 @@ final class StreakViewModel {
     init(calendar: Calendar = .current, api: EstudosAPIClient = EstudosAPIClient()) {
         self.calendar = calendar
         self.api = api
-        self.goals = Self.seedGoals(calendar: calendar)
+        self.goals = []
     }
 
     var activeGoals: [StudyGoal] {
@@ -46,7 +46,8 @@ final class StreakViewModel {
             statusMessage = "Streak · API"
         } catch {
             usesRemoteAPI = false
-            statusMessage = "Streak offline — seed local"
+            goals = []
+            statusMessage = "API indisponivel: \(error.localizedDescription)"
         }
     }
 
@@ -84,43 +85,33 @@ final class StreakViewModel {
 
         cancelDraft()
 
-        if usesRemoteAPI {
-            Task {
-                do {
-                    if let editingID {
-                        let updated = try await api.updateGoal(
-                            id: editingID,
-                            title: title,
-                            detail: detail,
-                            targetPerWeek: target
-                        )
-                        upsert(updated.toDomain(calendar: calendar))
-                    } else {
-                        let created = try await api.createGoal(
-                            title: title,
-                            detail: detail,
-                            targetPerWeek: target
-                        )
-                        goals.insert(created.toDomain(calendar: calendar), at: 0)
-                    }
-                } catch {
-                    statusMessage = "Falha ao salvar meta: \(error.localizedDescription)"
-                    await loadFromAPI()
-                }
-            }
-            return true
+        guard usesRemoteAPI else {
+            statusMessage = "Conecte a API para salvar metas."
+            return false
         }
 
-        if let editingID,
-           let index = goals.firstIndex(where: { $0.id == editingID }) {
-            goals[index].title = title
-            goals[index].detail = detail
-            goals[index].targetPerWeek = target
-        } else {
-            goals.insert(
-                StudyGoal(title: title, detail: detail, targetPerWeek: target),
-                at: 0
-            )
+        Task {
+            do {
+                if let editingID {
+                    let updated = try await api.updateGoal(
+                        id: editingID,
+                        title: title,
+                        detail: detail,
+                        targetPerWeek: target
+                    )
+                    upsert(updated.toDomain(calendar: calendar))
+                } else {
+                    let created = try await api.createGoal(
+                        title: title,
+                        detail: detail,
+                        targetPerWeek: target
+                    )
+                    goals.insert(created.toDomain(calendar: calendar), at: 0)
+                }
+            } catch {
+                statusMessage = "Falha ao salvar meta: \(error.localizedDescription)"
+                await loadFromAPI()
+            }
         }
         return true
     }
@@ -142,28 +133,20 @@ final class StreakViewModel {
     }
 
     func toggleToday(_ goal: StudyGoal) {
-        guard let index = goals.firstIndex(where: { $0.id == goal.id }) else { return }
-
-        if usesRemoteAPI {
-            Task {
-                do {
-                    let updated = try await api.toggleGoalToday(id: goal.id)
-                    upsert(updated.toDomain(calendar: calendar))
-                } catch {
-                    statusMessage = "Falha ao marcar dia: \(error.localizedDescription)"
-                    await loadFromAPI()
-                }
-            }
+        guard goals.contains(where: { $0.id == goal.id }) else { return }
+        guard usesRemoteAPI else {
+            statusMessage = "Conecte a API para marcar o dia."
             return
         }
-
-        let today = calendar.dateComponents([.year, .month, .day], from: .now)
-        if goals[index].completedDates.contains(today) {
-            goals[index].completedDates.remove(today)
-        } else {
-            goals[index].completedDates.insert(today)
+        Task {
+            do {
+                let updated = try await api.toggleGoalToday(id: goal.id)
+                upsert(updated.toDomain(calendar: calendar))
+            } catch {
+                statusMessage = "Falha ao marcar dia: \(error.localizedDescription)"
+                await loadFromAPI()
+            }
         }
-        recalculateStreak(at: index)
     }
 
     private func upsert(_ goal: StudyGoal) {
@@ -202,30 +185,4 @@ final class StreakViewModel {
         goals[index].bestStreak = max(goals[index].bestStreak, streak)
     }
 
-    private static func seedGoals(calendar: Calendar) -> [StudyGoal] {
-        let today = calendar.startOfDay(for: .now)
-        func day(_ offset: Int) -> DateComponents {
-            let date = calendar.date(byAdding: .day, value: offset, to: today) ?? today
-            return calendar.dateComponents([.year, .month, .day], from: date)
-        }
-
-        return [
-            StudyGoal(
-                title: "Estudar todo dia",
-                detail: "Pelo menos uma sessao em ESTUDOS/DD-MM-YY",
-                targetPerWeek: 7,
-                currentStreak: 4,
-                bestStreak: 12,
-                completedDates: [day(0), day(-1), day(-2), day(-3)]
-            ),
-            StudyGoal(
-                title: "3 pomodoros",
-                detail: "Completar tres ciclos de foco",
-                targetPerWeek: 5,
-                currentStreak: 2,
-                bestStreak: 6,
-                completedDates: [day(0), day(-1)]
-            )
-        ]
-    }
 }
