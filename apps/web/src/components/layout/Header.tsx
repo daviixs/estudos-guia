@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState, type MouseEvent } from "react";
-import { NAV, DOWNLOAD_URL } from "../../config/site";
+import { NAV, DOWNLOAD_URL, GITHUB_URL } from "../../config/site";
 import { cn } from "../../lib/cn";
 import { scrollToHash } from "../../lib/lenis";
 import { Button } from "../ui/Button";
@@ -113,7 +113,10 @@ export function Header() {
 
         <motion.div initial={{ opacity: 0, y: -14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease, delay: INTRO_DELAY + 0.5 }} className="relative z-50 flex items-center gap-2">
           <ThemeToggle glass={glass} />
-          <span className="hidden m:block"><Button href={DOWNLOAD_URL} variant="light">Baixar para Mac</Button></span>
+          <span className="hidden m:flex m:items-center m:gap-2">
+            <Button href={GITHUB_URL} variant="glass">GitHub</Button>
+            <Button href={DOWNLOAD_URL} variant="light">Baixar para Mac</Button>
+          </span>
           <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label={open ? "Fechar menu" : "Abrir menu"}
             className={cn("grid size-10 shrink-0 place-items-center rounded-full ring-1 ring-inset backdrop-blur-xl transition-colors duration-500 m:size-12 l:hidden", glass)}>
             {open ? <IconClose className="size-5" /> : <IconMenu className="size-5" />}
@@ -136,8 +139,8 @@ export function Header() {
               ))}
             </ul>
             <div className="mt-8 flex flex-wrap gap-2">
+              <Button href={GITHUB_URL} variant="glass">GitHub</Button>
               <Button href={DOWNLOAD_URL} variant="light">Baixar para Mac</Button>
-              <Button href="github" variant="glass">Ver no GitHub</Button>
             </div>
           </motion.div>
         )}
