@@ -7,12 +7,20 @@
 <p align="center"><b>App macOS que transforma notas do Obsidian em cartões de estudo com resposta escrita, correção por LLM e repetição espaçada.</b></p>
 
 <p align="center">
+  <a href="https://recall.davixs.com.br">Site</a> ·
+  <a href="https://github.com/daviixs/recall/releases/latest">Download</a> ·
   <a href="#por-que-recall">Por quê</a> ·
   <a href="#quick-start">Quick start</a> ·
   <a href="#features">Features</a> ·
   <a href="#repositório">Repositório</a> ·
   <a href="docs/design/design.md">Design</a> ·
   <a href="https://github.com/daviixs/recall/issues">Issues</a>
+</p>
+
+<p align="center">
+  <a href="https://recall.davixs.com.br"><b>recall.davixs.com.br</b></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/daviixs/recall/releases/download/v0.1.0/ReCall-0.1.0.dmg"><b>Baixar ReCall 0.1.0 (macOS)</b></a>
 </p>
 
 <p align="center">

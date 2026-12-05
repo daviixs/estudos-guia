@@ -1,8 +1,8 @@
 /**
  * Configuração central da landing.
- * Troque DOWNLOAD_URL pelo link do .dmg / GitHub Release quando existir.
  */
-export const DOWNLOAD_URL = "#"; // TODO(davi): link do .dmg
+export const DOWNLOAD_URL =
+  "https://github.com/daviixs/recall/releases/download/v0.1.0/ReCall-0.1.0.dmg";
 export const GITHUB_URL = "https://github.com/daviixs/recall";
 export const GITHUB_REPO = "daviixs/recall";
 export const ISSUES_URL = `${GITHUB_URL}/issues`;

@@ -22,3 +22,6 @@ apps/api/data/
 
 # landing (apps/web)
 apps/web/dist/
+
+# DMG local (publicar via GitHub Release)
+/dist/
