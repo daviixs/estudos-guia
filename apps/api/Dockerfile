@@ -16,6 +16,10 @@ ENV NODE_ENV=production \
     PORT=8787 \
     DATA_DIR=/app/data
 
+RUN apt-get update \
+  && apt-get install -y --no-install-recommends curl \
+  && rm -rf /var/lib/apt/lists/*
+
 COPY --from=build /app/package.json /app/package-lock.json ./
 COPY --from=build /app/node_modules ./node_modules
 COPY --from=build /app/dist ./dist
@@ -23,4 +27,6 @@ COPY --from=build /app/dist ./dist
 RUN mkdir -p /app/data
 
 EXPOSE 8787
+HEALTHCHECK --interval=5s --timeout=5s --start-period=5s --retries=10 \
+  CMD curl -fsS "http://127.0.0.1:${PORT}/health" || exit 1
 CMD ["node", "dist/index.js"]
