@@ -32,7 +32,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/media/readme-hero.png" alt="Home do ReCall: progresso do mês, plano de hoje com revisões devidas, calendário e kanban sobre fundo Liquid Glass" width="100%">
+  <img src="docs/media/recall-tour.gif" alt="Tour do ReCall pelas telas: Home, Vault, Cards, Estudar, Foco, Metas e Ajustes" width="100%">
 </p>
 
 Você escreve notas `.md` em pastas por dia no vault (`ESTUDOS/DD-MM-YY`). O ReCall lê o dia, a LLM gera um pacote de perguntas (**3 abertas + 2 fechadas**), você **escreve** a resposta, a LLM **avalia** (`again` / `hard` / `good` / `easy`) e o app agenda o cartão com **Anki SM-2** — sem virar o card e sem autoavaliação clássica.
