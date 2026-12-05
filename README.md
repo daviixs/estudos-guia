@@ -94,7 +94,7 @@ No Xcode: rode o target **ReCall**. Em **ajustes**, aponte a raiz do vault (past
 | [`docs/design`](docs/design) | Design system Liquid Glass Insights. |
 | [`docs/superpowers`](docs/superpowers) | Specs e planos. |
 | [`vault-samples`](vault-samples) | Notas `.md` de exemplo (sanitizadas). |
-| [`docs/media`](docs/media) | Assets do README (logo + hero). |
+| [`docs/media`](docs/media) | Assets do README (logo + tour GIF). |
 
 ## Development
 
