@@ -7,7 +7,7 @@ import { scrollToHash } from "../../lib/lenis";
 import { Button } from "../ui/Button";
 import { Grain, Horizon, Starfield } from "../ui/Decor";
 import { WordReveal } from "../ui/Reveal";
-import { IconApple } from "../ui/Icons";
+import { IconApple, IconGithub } from "../ui/Icons";
 
 export function Footer() {
   const ref = useRef<HTMLElement>(null);
@@ -25,7 +25,7 @@ export function Footer() {
           <WordReveal as="h2" text={footer.title} className="max-w-[16ch] text-h2 font-normal" />
           <div className="mt-8 flex flex-wrap gap-2">
             <Button href={DOWNLOAD_URL} variant="light" icon={<IconApple className="size-4" />}>Baixar para Mac</Button>
-            <Button href={GITHUB_URL} variant="glass">Ver no GitHub</Button>
+            <Button href={GITHUB_URL} variant="glass" icon={<IconGithub className="size-4" />}>Ver no GitHub</Button>
           </div>
         </div>
         <nav aria-label="Rodapé" className="grid grid-cols-3 gap-6">

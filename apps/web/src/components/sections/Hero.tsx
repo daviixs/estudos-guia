@@ -8,7 +8,7 @@ import { cn } from "../../lib/cn";
 import { Button } from "../ui/Button";
 import { Clouds, Grain } from "../ui/Decor";
 import { LetterReveal } from "../ui/Reveal";
-import { IconApple, IconCheck } from "../ui/Icons";
+import { IconApple, IconCheck, IconGithub } from "../ui/Icons";
 import { MacWindow } from "../device/MacWindow";
 import { AppScreen } from "../device/Screens";
 
@@ -109,7 +109,7 @@ export function Hero() {
         <div className="flex items-center gap-3 rounded-full bg-[#0b1622]/55 p-1.5 pl-5 ring-1 ring-white/15 backdrop-blur-xl">
           <span className="hidden text-small text-white/90 m:inline">{hero.bar}</span>
           <Button href={DOWNLOAD_URL} variant="light" icon={<IconApple className="size-4" />} className="h-10 px-5 text-small">Baixar para Mac</Button>
-          <Button href="github" variant="glass" className="h-10 px-5 text-small m:hidden">GitHub</Button>
+          <Button href="github" variant="glass" icon={<IconGithub className="size-4" />} className="h-10 px-5 text-small m:hidden">GitHub</Button>
         </div>
       </motion.div>
     </section>

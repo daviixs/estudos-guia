@@ -4,7 +4,7 @@ import { NAV, DOWNLOAD_URL, GITHUB_URL } from "../../config/site";
 import { cn } from "../../lib/cn";
 import { scrollToHash } from "../../lib/lenis";
 import { Button } from "../ui/Button";
-import { IconClose, IconMenu, IconMoon, IconSun } from "../ui/Icons";
+import { IconApple, IconClose, IconGithub, IconMenu, IconMoon, IconSun } from "../ui/Icons";
 import { LogoMark } from "../ui/Logo";
 import { INTRO_DELAY } from "../../lib/intro";
 
@@ -114,8 +114,8 @@ export function Header() {
         <motion.div initial={{ opacity: 0, y: -14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease, delay: INTRO_DELAY + 0.5 }} className="relative z-50 flex items-center gap-2">
           <ThemeToggle glass={glass} />
           <span className="hidden m:flex m:items-center m:gap-2">
-            <Button href={GITHUB_URL} variant="glass">GitHub</Button>
-            <Button href={DOWNLOAD_URL} variant="light">Baixar para Mac</Button>
+            <Button href={GITHUB_URL} variant="glass" icon={<IconGithub className="size-4" />}>GitHub</Button>
+            <Button href={DOWNLOAD_URL} variant="light" icon={<IconApple className="size-4" />}>Baixar para Mac</Button>
           </span>
           <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label={open ? "Fechar menu" : "Abrir menu"}
             className={cn("grid size-10 shrink-0 place-items-center rounded-full ring-1 ring-inset backdrop-blur-xl transition-colors duration-500 m:size-12 l:hidden", glass)}>
@@ -139,8 +139,8 @@ export function Header() {
               ))}
             </ul>
             <div className="mt-8 flex flex-wrap gap-2">
-              <Button href={GITHUB_URL} variant="glass">GitHub</Button>
-              <Button href={DOWNLOAD_URL} variant="light">Baixar para Mac</Button>
+              <Button href={GITHUB_URL} variant="glass" icon={<IconGithub className="size-4" />}>GitHub</Button>
+              <Button href={DOWNLOAD_URL} variant="light" icon={<IconApple className="size-4" />}>Baixar para Mac</Button>
             </div>
           </motion.div>
         )}
